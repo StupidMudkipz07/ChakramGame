@@ -5,6 +5,7 @@ public class EnemyComtroller : MonoBehaviour
 {
     [Header("Stats")] [SerializeField] float moveSpeed = 10;
     [SerializeField] float gravity = 10;
+    [SerializeField] float acceleration = 2;
 
     [Header("References")] [SerializeField]
     HealthManager healthManager;
@@ -14,7 +15,7 @@ public class EnemyComtroller : MonoBehaviour
     [SerializeField] CollisionChecker _groundCheck;
     [SerializeField] CollisionEvent _wallCollider;
 
-    [SerializeField]public Vector2 velocity;
+    [SerializeField] public Vector2 velocity;
     float _direction = 1;
 
     void Start()
@@ -34,18 +35,25 @@ public class EnemyComtroller : MonoBehaviour
 
     void OnTouchWall()
     {
-        _direction*= -1f;
+        _direction *= -1f;
         ChangeVelocity();
     }
 
     void Grounded()
     {
-        velocity = new(moveSpeed * _direction, 0);
+        float targetDirection;
+
+        if (Target.position.x < transform.position.x) targetDirection = -1;
+        else targetDirection = 1;
+           
+                velocity.x = Mathf.MoveTowards(velocity.x, moveSpeed * targetDirection, acceleration * Time.fixedDeltaTime);
+
+        velocity.y = 0;
     }
 
     void Airborne()
     {
-        velocity.x *= 0.5f * Time.fixedDeltaTime;
+        velocity.x *= 0.1f * Time.fixedDeltaTime;
         velocity.y -= gravity * Time.fixedDeltaTime;
     }
 
