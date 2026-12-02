@@ -7,11 +7,18 @@ public class EnemyComtroller : MonoBehaviour
     [SerializeField] float gravity = 10;
 
     [Header("References")]
+    [SerializeField] HealthManager healthManager;
     [SerializeField] Transform Target;
     [SerializeField] Rigidbody2D _rb;
     [SerializeField] CollisionChecker _groundCheck;
+    //[SerializeField] CollisionChecker _checkForGroundCollider;
 
     public Vector2 velocity;
+
+    void Start()
+    {
+
+    }
 
     void FixedUpdate()
     {
@@ -31,6 +38,10 @@ public class EnemyComtroller : MonoBehaviour
         velocity.y -= gravity * Time.fixedDeltaTime;
     }
 
+    public void Kill()
+    {
+        Destroy(this);
+    }
 
     void StateCheck()
     {
@@ -49,5 +60,14 @@ public class EnemyComtroller : MonoBehaviour
     void ChangeVelocity()
     {
         _rb.linearVelocity = velocity;
+    }
+
+    void OnCollisionEnter2D(Collision2D other)
+    {
+        if (other.gameObject.tag == "Chakram")
+        {
+            healthManager.TakeDamage(1);
+            Debug.Log("hej jag heter sloppig");
+        }
     }
 }

@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.Events;
 
 public class CollisionChecker : MonoBehaviour
 {
@@ -25,9 +24,14 @@ public class CollisionChecker : MonoBehaviour
         // Check whether the colliding object is on a layer included in the ground mask.
         if (IsTargetLayer(other.gameObject.layer))
         {
+
             IsTouching = true;
-            collidingTag = TagHandle.GetExistingTag(other.tag);
         }
+    }
+
+    void OnTriggerStay2D(Collider2D other)
+    {
+        collidingTag = TagHandle.GetExistingTag(other.tag);
     }
 
     void OnTriggerExit2D(Collider2D other)

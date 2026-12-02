@@ -14,6 +14,7 @@ public class ChakramController : MonoBehaviour
 
     [Header("References")]
     [SerializeField] CollisionChecker PlayerCheck;
+
     [SerializeField] Rigidbody2D _rb;
     [SerializeField] Transform FollowTarget;
 
@@ -50,6 +51,11 @@ public class ChakramController : MonoBehaviour
         _slowdownCoroutine = StartCoroutine(StartSlowdownCooldown());
     }
 
+    public void Stop()
+    {
+        _startSlowdown = true;
+    }
+
     IEnumerator MakeCatchableAfterDelay()
     {
         yield return new WaitForSeconds(catchCooldown);
@@ -69,17 +75,6 @@ public class ChakramController : MonoBehaviour
         transform.position = new(FollowTarget.position.x, FollowTarget.position.y, transform.position.z);
     }
 
-    public void Stop()
-    {
-        _startSlowdown = true;
-    }
-
-    void OnTriggerEnter2D(Collider2D other)
-    {
-        //Thread.Sleep(1000);
-       // other.GetComponent<ISloppigasteInterfaceable>(); vikitigt att komma ihåg
-    }
-
     void FixedUpdate()
     {
         //touched player
@@ -87,7 +82,7 @@ public class ChakramController : MonoBehaviour
         {
             _rb.simulated = false;
             IsConnectedToTarget = true;
-            //Debug.Log("nuddade SPelaren");
+            Debug.Log("nuddade SPelaren");
         }
         //flying freely
         if (!IsConnectedToTarget)

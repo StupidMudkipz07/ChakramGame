@@ -16,12 +16,12 @@ public enum PlayerState
 
 public class PlayerController : MonoBehaviour
 {
-    [Header("Move")] [SerializeField] float groundedMoveSpeed = 10;
+    [Header("Move")][SerializeField] float groundedMoveSpeed = 10;
     [SerializeField] float groundedAcceleration = 400;
     [SerializeField] float aerialMoveSpeed = 9;
     [SerializeField] float aerialAcceleration = 180;
 
-    [Header("Jump")] [SerializeField] float gravity = 50;
+    [Header("Jump")][SerializeField] float gravity = 50;
     [SerializeField] float jumpForce = 16;
     [SerializeField] float minimalJumpForce = 6;
     [SerializeField] float jumpBufferInSeconds = 0.19f;
@@ -31,20 +31,21 @@ public class PlayerController : MonoBehaviour
     [SerializeField] float coyoteTime = 0.1f;
     [SerializeField] float terminalVelocity = 27f;
 
-    [Header("Dash")] [SerializeField] float dashSpeed = 27;
+    [Header("Dash")][SerializeField] float dashSpeed = 27;
     [SerializeField] float dashDuration = 0.2f;
     [SerializeField] float dashCooldown = 0.56f;
 
-    [Header("Wall")] [SerializeField] float wallSlideSpeed = 20;
+    [Header("Wall")][SerializeField] float wallSlideSpeed = 20;
     [SerializeField] float wallJumpHeight = 20;
     [SerializeField] float wallJumpSpeed = 50;
     [SerializeField] float wallGrabSpeedDecreaseMultiplier = 1;
 
     [SerializeField] Vector2 stunVelocity;
 
-    [Header("Chakram")] [SerializeField] float ChakramThrowSpeed;
+    [Header("Chakram")][SerializeField] float ChakramThrowSpeed;
 
-    [Header("References")] [SerializeField]
+    [Header("References")]
+    [SerializeField]
     Rigidbody2D _rb;
 
     [SerializeField] CollisionEvent _groundCheck;
@@ -56,9 +57,9 @@ public class PlayerController : MonoBehaviour
     [SerializeField] ChakramController chakram;
 
     [Header("Debug stats")]
-    
-    [SerializeField]  bool _availableDash = false;
-    
+
+    [SerializeField] bool _availableDash = false;
+
     [SerializeField] Vector2 _facingDirection;
     float _jumpBufferTime;
     float _hangTimer;
@@ -185,20 +186,20 @@ public class PlayerController : MonoBehaviour
 
     void CheckThrow()
     {
-        if (_input.Throw && chakram.IsConnectedToTarget)
+        if (_input.Throw && chakram.IsConnectedToTarget && !_isDashing)
         {
             Vector2 direction;
-            //Ska chakram kastet vara baserat på spelarens speed? 
             if (_input.AimDirection == Vector2.zero)
             {
                 direction = _facingDirection;
             }
             else
             {
-                direction = _input.AimDirection.normalized;
+                direction = _input.AimDirection;
             }
-            
-            chakram.Throw(direction * ChakramThrowSpeed);
+
+            //Ska chakram kastet vara baserat på spelarens speed? 
+            chakram.Throw(direction.normalized * ChakramThrowSpeed);
             OnThrow.Invoke();
         }
     }
@@ -209,11 +210,11 @@ public class PlayerController : MonoBehaviour
 
     void Grounded()
     {
-        velocity.x = Mathf.MoveTowards(velocity.x, _input.Move.x * groundedMoveSpeed,
-            groundedAcceleration * Time.fixedDeltaTime);
+        velocity.x = Mathf.MoveTowards(velocity.x, _input.Move.x * groundedMoveSpeed, groundedAcceleration * Time.fixedDeltaTime);
         velocity.y = 0;
         _coyoteTimer = coyoteTime;
-        
+        _availableDash = true;
+
         if (Math.Abs(_input.Move.x) > 0)
         {
             ContiniousWalk.Invoke();
@@ -241,6 +242,7 @@ public class PlayerController : MonoBehaviour
         velocity.x = Mathf.MoveTowards(velocity.x, _input.Move.x * aerialMoveSpeed, aerialAcceleration * Time.fixedDeltaTime);
         ContiniousWallSlide.Invoke();
         _facingDirection = -GetWallDirection();
+        _availableDash = true;
 
         WallSlideCheck();
 
@@ -307,7 +309,7 @@ public class PlayerController : MonoBehaviour
     {
         _hasJumped = false;
         OnTouchingGround.Invoke();
-        _availableDash = true;
+
     }
 
     void ExecuteJump()
@@ -438,7 +440,6 @@ public class PlayerController : MonoBehaviour
             velocity.y = wallSlideSpeed * Time.fixedDeltaTime * wallGrabSpeedDecreaseMultiplier;
 
             OnGrabbingWall.Invoke();
-            _availableDash = true;
         }
     }
 
