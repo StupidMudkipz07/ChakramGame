@@ -1,36 +1,46 @@
 using UnityEngine;
+using UnityEngine.Serialization;
 
 public class EnemyComtroller : MonoBehaviour
 {
-    [Header("Stats")]
-    [SerializeField] float moveSpeed = 10;
+    [Header("Stats")] [SerializeField] float moveSpeed = 10;
     [SerializeField] float gravity = 10;
 
-    [Header("References")]
-    [SerializeField] HealthManager healthManager;
+    [Header("References")] [SerializeField]
+    HealthManager healthManager;
+
     [SerializeField] Transform Target;
     [SerializeField] Rigidbody2D _rb;
     [SerializeField] CollisionChecker _groundCheck;
-    //[SerializeField] CollisionChecker _checkForGroundCollider;
+    [SerializeField] CollisionEvent _wallCollider;
 
-    public Vector2 velocity;
+    [SerializeField]public Vector2 velocity;
+    float _direction = 1;
 
     void Start()
     {
         healthManager.OnDead.AddListener(Kill);
         //healthManager.
+        _wallCollider.OnTouching.AddListener(OnTouchWall);
     }
 
     void FixedUpdate()
     {
         StateCheck();
 
+
+        ChangeVelocity();
+    }
+
+    void OnTouchWall()
+    {
+        _direction*= -1f;
         ChangeVelocity();
     }
 
     void Grounded()
     {
-        velocity = new(moveSpeed, 0);
+        velocity = new(moveSpeed * _direction, 0);
     }
 
     void Airborne()

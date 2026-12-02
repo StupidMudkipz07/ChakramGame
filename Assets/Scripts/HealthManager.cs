@@ -26,7 +26,7 @@ public class HealthManager : MonoBehaviour, IDamageable
       }
       else
       {
-         OnDead.Invoke();
+         OnTakeDamage.Invoke();
       }
    }
 }
