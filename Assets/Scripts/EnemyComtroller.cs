@@ -17,7 +17,8 @@ public class EnemyComtroller : MonoBehaviour
 
     void Start()
     {
-
+        healthManager.OnDead.AddListener(Kill);
+        //healthManager.
     }
 
     void FixedUpdate()
@@ -60,14 +61,5 @@ public class EnemyComtroller : MonoBehaviour
     void ChangeVelocity()
     {
         _rb.linearVelocity = velocity;
-    }
-
-    void OnCollisionEnter2D(Collision2D other)
-    {
-        if (other.gameObject.tag == "Chakram")
-        {
-            healthManager.TakeDamage(1);
-            Debug.Log("hej jag heter sloppig");
-        }
     }
 }

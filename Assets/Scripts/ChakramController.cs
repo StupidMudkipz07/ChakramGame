@@ -99,4 +99,6 @@ public class ChakramController : MonoBehaviour
             FollowPlayer();
         }
     }
+
+
 }
