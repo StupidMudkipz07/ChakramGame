@@ -41,7 +41,7 @@ public class EnemyComtroller : MonoBehaviour
 
     public void Kill()
     {
-        Destroy(this);
+        Destroy(gameObject);
     }
 
     void StateCheck()

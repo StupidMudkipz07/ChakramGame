@@ -6,12 +6,10 @@ public class EnemyChecker : MonoBehaviour
 
     void OnTriggerEnter2D(Collider2D collision)
     {
-        Debug.Log(collision.gameObject.tag);
-        if (collision.gameObject.tag == "Enemy")
+        if (collision.CompareTag("Enemy"))
         {
             HealthManager båt = collision.GetComponent<HealthManager>();
             båt.TakeDamage(damage);
-            Debug.Log("damgage: " + damage);
         }
     }
 }
