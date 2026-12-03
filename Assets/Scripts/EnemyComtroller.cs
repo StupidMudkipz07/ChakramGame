@@ -6,6 +6,7 @@ public class EnemyComtroller : MonoBehaviour
     [Header("Stats")][SerializeField] float moveSpeed = 10;
     [SerializeField] float gravity = 10;
     [SerializeField] float acceleration = 2;
+    [SerializeField] float cameraActivateDistance = 1;
 
     [Header("References")]
     [SerializeField]
@@ -17,9 +18,10 @@ public class EnemyComtroller : MonoBehaviour
     [SerializeField] CollisionChecker _groundCheck;
     [SerializeField] CollisionEvent _wallCollider;
 
-    [SerializeField] public Vector2 velocity;
+    public Vector2 velocity;
     float _direction = 1;
-    [SerializeField] bool activated;
+    bool activated;
+
 
 
     void Start()
@@ -40,7 +42,7 @@ public class EnemyComtroller : MonoBehaviour
         }
         else
         {
-
+            Check();
         }
     }
 
@@ -94,15 +96,11 @@ public class EnemyComtroller : MonoBehaviour
     {
         Vector2 screenPosition = _camera.WorldToScreenPoint(transform.position);
 
-        if ((screenPosition.x < 0) || (screenPosition.x > _camera.pixelWidth))
+        if ((screenPosition.x < 0 + cameraActivateDistance) || (screenPosition.x > _camera.pixelWidth - cameraActivateDistance) || (screenPosition.y < 0 + cameraActivateDistance) || (screenPosition.y > _camera.pixelHeight - cameraActivateDistance))
         {
-            
+            //Debug.Log("utanför skärmen");
         }
-
-        if ((screenPosition.y < 0) || (screenPosition.y > _camera.pixelHeight))
-        {
-
-        }
+        else activated = true;
     }
 
 }

@@ -16,7 +16,9 @@ public enum PlayerState
 
 public class PlayerController : MonoBehaviour
 {
-    [Header("Move")][SerializeField] float groundedMoveSpeed = 10;
+    [Header("Move")]
+    [SerializeField] float health = 5;
+    [SerializeField] float groundedMoveSpeed = 10;
     [SerializeField] float groundedAcceleration = 400;
     [SerializeField] float aerialMoveSpeed = 9;
     [SerializeField] float aerialAcceleration = 180;
@@ -59,9 +61,7 @@ public class PlayerController : MonoBehaviour
     [SerializeField] ChakramController chakram;
 
     [Header("Debug stats")]
-
     [SerializeField] bool _availableDash = false;
-
     [SerializeField] Vector2 _facingDirection;
     float _jumpBufferTime;
     float _hangTimer;
@@ -82,6 +82,7 @@ public class PlayerController : MonoBehaviour
     public void Kill()
     {
         transform.position = respawn.position;
+        _healthManager.currentHealth = health;
     }
 
     public void StunPlayer()
@@ -156,11 +157,16 @@ public class PlayerController : MonoBehaviour
         _roofCheck.OnTouching.AddListener(OnTouchingRoof);
 
         _healthManager.OnTakeDamage.AddListener(StunPlayer);
+        _healthManager.OnDead.AddListener(Kill);
+
+        _healthManager.currentHealth = health;
     }
 
     // Capture input in the input update loop, physics may run less often. chatgpt ass comment
     void Update()
     {
+        Debug.Log(_healthManager.currentHealth);
+
         _input = _inputHandler.GetPlayerInput();
 
         if (_input.JumpPressed)

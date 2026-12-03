@@ -241,7 +241,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fba573e1a43890a4480a3e0ea3f2230a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyChecker
-  damage: 0
+  damage: 1
   TagToLookFor: Player
 --- !u!61 &2126218695141164659
 BoxCollider2D:
@@ -502,7 +502,9 @@ MonoBehaviour:
   moveSpeed: 16.7
   gravity: 10
   acceleration: 30
+  cameraActivateDistance: -1
   healthManager: {fileID: 7322955478483973932}
+  _camera: {fileID: 0}
   Target: {fileID: 0}
   _rb: {fileID: 3870184448762038558}
   _groundCheck: {fileID: 2541287205025385643}
