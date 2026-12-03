@@ -3,11 +3,12 @@ using UnityEngine.Serialization;
 
 public class EnemyComtroller : MonoBehaviour
 {
-    [Header("Stats")] [SerializeField] float moveSpeed = 10;
+    [Header("Stats")][SerializeField] float moveSpeed = 10;
     [SerializeField] float gravity = 10;
     [SerializeField] float acceleration = 2;
 
-    [Header("References")] [SerializeField]
+    [Header("References")]
+    [SerializeField]
     HealthManager healthManager;
 
     [SerializeField] Transform Target;
@@ -17,6 +18,8 @@ public class EnemyComtroller : MonoBehaviour
 
     [SerializeField] public Vector2 velocity;
     float _direction = 1;
+    [SerializeField] bool activated;
+
 
     void Start()
     {
@@ -27,10 +30,15 @@ public class EnemyComtroller : MonoBehaviour
 
     void FixedUpdate()
     {
-        StateCheck();
-
-
-        ChangeVelocity();
+        if (activated)
+        {
+            StateCheck();
+            ChangeVelocity();
+        }
+        else
+        {
+            
+        }
     }
 
     void OnTouchWall()
@@ -45,8 +53,8 @@ public class EnemyComtroller : MonoBehaviour
 
         if (Target.position.x < transform.position.x) targetDirection = -1;
         else targetDirection = 1;
-           
-                velocity.x = Mathf.MoveTowards(velocity.x, moveSpeed * targetDirection, acceleration * Time.fixedDeltaTime);
+
+        velocity.x = Mathf.MoveTowards(velocity.x, moveSpeed * targetDirection, acceleration * Time.fixedDeltaTime);
 
         velocity.y = 0;
     }
