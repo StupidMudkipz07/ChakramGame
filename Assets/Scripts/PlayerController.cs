@@ -40,19 +40,21 @@ public class PlayerController : MonoBehaviour
     [SerializeField] float wallJumpSpeed = 50;
     [SerializeField] float wallGrabSpeedDecreaseMultiplier = 1;
 
-    [SerializeField] Vector2 stunVelocity;
 
-    [Header("Chakram")][SerializeField] float ChakramThrowSpeed;
+    [Header("stun")]
+    [SerializeField] Vector2 stunVelocity;
+    [SerializeField] float stunTime;
+
+    [Header("Chakram")]
+    [SerializeField] float ChakramThrowSpeed;
 
     [Header("References")]
-    [SerializeField]
-    Rigidbody2D _rb;
-
+    [SerializeField] Rigidbody2D _rb;
     [SerializeField] CollisionEvent _groundCheck;
     [SerializeField] CollisionEvent _roofCheck;
     [SerializeField] CollisionEvent _leftWallCheck;
     [SerializeField] CollisionEvent _rightWallCheck;
-
+    [SerializeField] HealthManager _healthManager;
     [SerializeField] InputHandler _inputHandler;
     [SerializeField] ChakramController chakram;
 
@@ -82,16 +84,21 @@ public class PlayerController : MonoBehaviour
         transform.position = respawn.position;
     }
 
-    public void StunPlayer(float stunTime)
+    public void StunPlayer()
     {
+        Debug.Log("Hej jag träffade spelaremn");
         StartCoroutine(DuringStun(stunTime));
     }
 
-    public PlayerState state
+    public PlayerState State
     {
         get
         {
-            if (_isDashing)
+            if (_isStunned)
+            {
+                return PlayerState.stunned;
+            }
+            else if (_isDashing)
             {
                 return PlayerState.dashing;
             }
@@ -147,6 +154,8 @@ public class PlayerController : MonoBehaviour
 
         _groundCheck.OnTouching.AddListener(OnGroundTouch);
         _roofCheck.OnTouching.AddListener(OnTouchingRoof);
+
+        _healthManager.OnTakeDamage.AddListener(StunPlayer);
     }
 
     // Capture input in the input update loop, physics may run less often. chatgpt ass comment
@@ -367,9 +376,10 @@ public class PlayerController : MonoBehaviour
     IEnumerator Dash()
     {
         //before dash
-        _dashDirection = _input.Move;
+        if (_input.Move == Vector2.zero) _dashDirection = FacingDirection;
+        else _dashDirection = _input.Move;
 
-        velocity = _dashDirection * dashSpeed;
+        velocity = _dashDirection.normalized * dashSpeed;
         _isDashing = true;
         _dashCooldown = dashCooldown + dashDuration;
         _hasJumped = false; //stänger av hangtime, kanske kan vara true
@@ -394,7 +404,7 @@ public class PlayerController : MonoBehaviour
         OnStun.Invoke();
 
         //calculate stun velocity
-        velocity = stunVelocity;
+        velocity = stunVelocity * new Vector2(FacingDirection.x, 1f);
         yield return new WaitForSeconds(duration);
 
         OnEndStun.Invoke();

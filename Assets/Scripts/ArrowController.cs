@@ -1,6 +1,3 @@
-using System;
-using Unity.Mathematics;
-using Unity.VisualScripting;
 using UnityEngine;
 
 
@@ -8,9 +5,8 @@ public class ArrowController : MonoBehaviour
 {
     PlayerInput _input;
 
-    [Header("References")] [SerializeField]
-    PlayerController player;
-
+    [Header("References")] 
+    [SerializeField] PlayerController player;
     [SerializeField] InputHandler _inputHandler;
 
     void Update()

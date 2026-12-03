@@ -28,6 +28,19 @@ public class PlayerAnimator : MonoBehaviour
 
         player.OnLeavingWall.AddListener(OnWallLeave);
 
+        player.OnStun.AddListener(Stun);
+        player.OnEndStun.AddListener(EndStun);
+    }
+
+    void Stun()
+    {
+        animator.SetBool("Dash", false);
+        animator.SetBool("isStunned", true);
+    }
+
+    void EndStun()
+    {
+        animator.SetBool("isStunned", false);
     }
 
     void StartWalk()
@@ -81,13 +94,25 @@ public class PlayerAnimator : MonoBehaviour
 
     void Update()
     {
+        render.flipY = false;
 
+        if (player.State == PlayerState.stunned)
+        {
 
-        if (player.state == PlayerState.dashing)
+        }
+
+        if (player.State == PlayerState.dashing)
         {
             FlipSprite(false);
             float angle = Mathf.Atan2(player.FacingDirection.y, player.FacingDirection.x) * Mathf.Rad2Deg;
             transform.rotation = Quaternion.Euler(0, 0, angle);
+
+            //vänder på spriten om den inom graderna 90 - 270
+            float normalizedAngle = (angle + 360f) % 360f;
+            if (normalizedAngle >= 90f && normalizedAngle <= 270f)
+            {
+                render.flipY = true;
+            }
         }
         else
         {
@@ -106,7 +131,7 @@ public class PlayerAnimator : MonoBehaviour
 
         animator.SetInteger("yspeed", (int)MathF.Round(player.velocity.y));
 
-        if (player.state == PlayerState.walled)
+        if (player.State == PlayerState.walled)
         {
             animator.SetBool("wallSlide", true);
         }

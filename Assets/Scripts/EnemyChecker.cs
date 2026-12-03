@@ -3,10 +3,11 @@ using UnityEngine;
 public class EnemyChecker : MonoBehaviour
 {
     [SerializeField] float damage = 1;
+    [SerializeField] string TagToLookFor;
 
     void OnTriggerEnter2D(Collider2D collision)
     {
-        if (collision.CompareTag("Enemy"))
+        if (collision.CompareTag(TagToLookFor))
         {
             HealthManager båt = collision.GetComponent<HealthManager>();
             båt.TakeDamage(damage);

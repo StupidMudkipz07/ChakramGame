@@ -14,7 +14,6 @@ public class ChakramController : MonoBehaviour
 
     [Header("References")]
     [SerializeField] CollisionChecker PlayerCheck;
-
     [SerializeField] Rigidbody2D _rb;
     [SerializeField] Transform FollowTarget;
 
@@ -82,7 +81,7 @@ public class ChakramController : MonoBehaviour
         {
             _rb.simulated = false;
             IsConnectedToTarget = true;
-            Debug.Log("nuddade SPelaren");
+            // Debug.Log("nuddade SPelaren");
         }
         //flying freely
         if (!IsConnectedToTarget)
@@ -99,6 +98,4 @@ public class ChakramController : MonoBehaviour
             FollowPlayer();
         }
     }
-
-
 }

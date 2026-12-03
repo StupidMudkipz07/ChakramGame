@@ -82,6 +82,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyChecker
   damage: 1
+  TagToLookFor: Enemy
 --- !u!1 &6891404099137208490
 GameObject:
   m_ObjectHideFlags: 0
