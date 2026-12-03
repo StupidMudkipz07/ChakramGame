@@ -30,6 +30,26 @@ AudioContainerElement:
   m_AudioClip: {fileID: 8300000, guid: ab46765b4d2ad984e8d6673ea38ddbcb, type: 3}
   m_Volume: 0
   m_Enabled: 1
+--- !u!1233149941 &213926121505362820
+AudioContainerElement:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: PipeFalling_{213926121505362820}
+  m_AudioClip: {fileID: 8300000, guid: 0ecd1637e73a1a04bbc899015184cd47, type: 3}
+  m_Volume: 0
+  m_Enabled: 1
+--- !u!1233149941 &1793953452962572266
+AudioContainerElement:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: PipeRotating_{1793953452962572266}
+  m_AudioClip: {fileID: 8300000, guid: 51d91a36c476a0444b7f25dfc61e956b, type: 3}
+  m_Volume: 0
+  m_Enabled: 1
 --- !u!1307931743 &6418180475301049370
 AudioRandomContainer:
   m_ObjectHideFlags: 0
@@ -39,7 +59,7 @@ AudioRandomContainer:
   m_Name: AmbianceDelayed
   m_Volume: 0
   m_Pitch: 0
-  m_AutomaticTriggerTime: 0
+  m_AutomaticTriggerTime: 5
   m_LoopCount: 1
   m_VolumeRandomizationRange: {x: 0, y: 0}
   m_PitchRandomizationRange: {x: 0, y: 0}
@@ -49,11 +69,13 @@ AudioRandomContainer:
   - {fileID: 19768608563531169}
   - {fileID: -5051457738709072821}
   - {fileID: -1854663695334930667}
-  m_AvoidRepeatingLast: 0
-  m_PlaybackMode: 0
+  - {fileID: 213926121505362820}
+  - {fileID: 1793953452962572266}
+  m_AvoidRepeatingLast: 2
+  m_PlaybackMode: 2
   m_TriggerMode: 1
   m_AutomaticTriggerMode: 1
-  m_LoopMode: 2
+  m_LoopMode: 0
   m_VolumeRandomizationEnabled: 0
   m_PitchRandomizationEnabled: 0
   m_AutomaticTriggerTimeRandomizationEnabled: 0
