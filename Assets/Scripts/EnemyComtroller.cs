@@ -10,6 +10,7 @@ public class EnemyComtroller : MonoBehaviour
     [Header("References")]
     [SerializeField]
     HealthManager healthManager;
+    [SerializeField] Camera _camera;
 
     [SerializeField] Transform Target;
     [SerializeField] Rigidbody2D _rb;
@@ -26,6 +27,8 @@ public class EnemyComtroller : MonoBehaviour
         healthManager.OnDead.AddListener(Kill);
         //healthManager.
         _wallCollider.OnTouching.AddListener(OnTouchWall);
+
+        _camera = Camera.main;
     }
 
     void FixedUpdate()
@@ -37,7 +40,7 @@ public class EnemyComtroller : MonoBehaviour
         }
         else
         {
-            
+
         }
     }
 
@@ -72,12 +75,10 @@ public class EnemyComtroller : MonoBehaviour
 
     void StateCheck()
     {
-        //grounded
         if (_groundCheck.IsTouching)
         {
             Grounded();
         }
-        //airborne
         else
         {
             Airborne();
@@ -88,4 +89,20 @@ public class EnemyComtroller : MonoBehaviour
     {
         _rb.linearVelocity = velocity;
     }
+
+    void Check()
+    {
+        Vector2 screenPosition = _camera.WorldToScreenPoint(transform.position);
+
+        if ((screenPosition.x < 0) || (screenPosition.x > _camera.pixelWidth))
+        {
+            
+        }
+
+        if ((screenPosition.y < 0) || (screenPosition.y > _camera.pixelHeight))
+        {
+
+        }
+    }
+
 }
