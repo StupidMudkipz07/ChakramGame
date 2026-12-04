@@ -8,6 +8,8 @@ public class HealthManager : MonoBehaviour, IDamageable
    [SerializeField] public float maxHealth;
    [SerializeField] public float currentHealth;
 
+   public bool Invincible = false;
+
    public UnityEvent OnTakeDamage;
    public UnityEvent OnDead;
 
@@ -18,15 +20,18 @@ public class HealthManager : MonoBehaviour, IDamageable
 
    public void TakeDamage(float damage)
    {
-      currentHealth -= damage;
+      if (!Invincible)
+      {
+         currentHealth -= damage;
+         if (currentHealth <= 0)
+         {
+            OnDead.Invoke();
+         }
+         else
+         {
+            OnTakeDamage.Invoke();
+         }
+      }
 
-      if (currentHealth <= 0)
-      {
-         OnDead.Invoke();
-      }
-      else
-      {
-         OnTakeDamage.Invoke();
-      }
    }
 }

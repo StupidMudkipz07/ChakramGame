@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.Serialization;
 
@@ -12,6 +13,7 @@ public class EnemyComtroller : MonoBehaviour
     [SerializeField]
     HealthManager healthManager;
     [SerializeField] Camera _camera;
+    [SerializeField] AudioSource slop;
 
     [SerializeField] Transform Target;
     [SerializeField] Rigidbody2D _rb;
@@ -22,10 +24,9 @@ public class EnemyComtroller : MonoBehaviour
     float _direction = 1;
     bool activated;
 
-
-
     void Start()
-    {
+    {   
+        
         healthManager.OnDead.AddListener(Kill);
         //healthManager.
         _wallCollider.OnTouching.AddListener(OnTouchWall);
@@ -70,8 +71,9 @@ public class EnemyComtroller : MonoBehaviour
         velocity.y -= gravity * Time.fixedDeltaTime;
     }
 
-    public void Kill()
+   void Kill()
     {
+        HejJagHeterStatisk.PlaySlop.Invoke();
         Destroy(gameObject);
     }
 

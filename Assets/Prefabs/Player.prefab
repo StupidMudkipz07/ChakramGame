@@ -90,7 +90,7 @@ MonoBehaviour:
   hangTimeGravity: -8
   roofSpeedSet: -1
   coyoteTime: 0.1
-  terminalVelocity: 26
+  terminalVelocity: 24
   dashSpeed: 26
   dashDuration: 0.2
   dashCooldown: 0.5
@@ -100,7 +100,7 @@ MonoBehaviour:
   wallGrabSpeedDecreaseMultiplier: 1
   stunVelocity: {x: -10, y: 4}
   stunTime: 0
-  ChakramThrowSpeed: 700
+  ChakramThrowSpeed: 800
   _rb: {fileID: 5099604769781873089}
   _groundCheck: {fileID: 7434611804701720829}
   _roofCheck: {fileID: 6453375067480572311}
@@ -740,6 +740,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HealthManager
   maxHealth: 5
   currentHealth: 0
+  Invincible: 0
   OnTakeDamage:
     m_PersistentCalls:
       m_Calls: []

@@ -1,6 +1,5 @@
 using System;
 using System.Collections;
-using Unity.Mathematics;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Events;
@@ -174,13 +173,16 @@ public class PlayerController : MonoBehaviour
             _jumpBufferTime = jumpBufferInSeconds;
         }
 
-        if (_input.DashPressed && _dashCooldown <= 0 && _availableDash)
+        if (!_isStunned)
         {
-            StartCoroutine(Dash());
-            _availableDash = false;
-        }
+            if (_input.DashPressed && _dashCooldown <= 0 && _availableDash)
+            {
+                StartCoroutine(Dash());
+                _availableDash = false;
+            }
 
-        CheckThrow();
+            CheckThrow();
+        }
     }
 
     //physics here
@@ -345,6 +347,8 @@ public class PlayerController : MonoBehaviour
         //launches you out of the wall
         velocity.x = wallJumpSpeed * -GetWallDirection().x;
 
+        //_facingDirection.x = velocity.x;
+
         OnWallJump.Invoke();
     }
 
@@ -408,13 +412,17 @@ public class PlayerController : MonoBehaviour
     {
         _isStunned = true;
         OnStun.Invoke();
+        _healthManager.Invincible = true;
 
         //calculate stun velocity
         velocity = stunVelocity * new Vector2(FacingDirection.x, 1f);
         yield return new WaitForSeconds(duration);
 
+        _healthManager.Invincible = false;
+
         OnEndStun.Invoke();
         _isStunned = false;
+        _availableDash = true;
     }
 
     Vector2 GetWallDirection()

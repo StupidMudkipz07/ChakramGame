@@ -382,6 +382,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HealthManager
   maxHealth: 1
   currentHealth: 0
+  Invincible: 0
   OnTakeDamage:
     m_PersistentCalls:
       m_Calls: []
@@ -502,9 +503,10 @@ MonoBehaviour:
   moveSpeed: 16.7
   gravity: 10
   acceleration: 30
-  cameraActivateDistance: -1
+  cameraActivateDistance: -3
   healthManager: {fileID: 7322955478483973932}
   _camera: {fileID: 0}
+  slop: {fileID: 0}
   Target: {fileID: 0}
   _rb: {fileID: 3870184448762038558}
   _groundCheck: {fileID: 2541287205025385643}

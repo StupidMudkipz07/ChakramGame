@@ -18,7 +18,6 @@ public class PlayerAudioController : MonoBehaviour
     public void PlayDashSound()
     {
         DashAudioSource.Play();
-        Debug.Log("kf,jf,jljyf");
     }
     public void PlayJumpSound()
     {
