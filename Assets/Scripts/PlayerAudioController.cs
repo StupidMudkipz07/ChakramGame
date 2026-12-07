@@ -7,6 +7,7 @@ public class PlayerAudioController : MonoBehaviour
    [SerializeField] AudioSource JumpAudioSource;
    [SerializeField] AudioSource ThrowAudioSource;
    [SerializeField] AudioSource WallJumpAudioSource;
+   [SerializeField] AudioSource WallSlideAudioSource;
     void Start()
     {
            }
@@ -30,5 +31,9 @@ public class PlayerAudioController : MonoBehaviour
     public void PlayWallJumpSound()
     {
         WallJumpAudioSource.Play();
+    }
+    public void PlayWallSlideSound()
+    {
+        WallSlideAudioSource.Play();
     }
 }
