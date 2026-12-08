@@ -441,7 +441,6 @@ public class PlayerController : MonoBehaviour
             //Debug.Log("touching right wall");
             return Vector2.right;
         }
-
         return Vector2.zero;
     }
 
@@ -466,6 +465,7 @@ public class PlayerController : MonoBehaviour
             //negates one tick of grtavity times the multiplier
             velocity.y = wallSlideSpeed * Time.fixedDeltaTime * wallGrabSpeedDecreaseMultiplier;
 
+            //_dashCooldown = 0;
             OnGrabbingWall.Invoke();
         }
     }

@@ -8,8 +8,8 @@ public class TrajectoryController : MonoBehaviour
 
     LineRenderer lineRenderer;
 
-    [Header("Raycast")]
-    [SerializeField] float raycastCheckLength = 1f;
+    [Header("Raycast")] [SerializeField] float raycastCheckLength = 1f;
+    [SerializeField] float widthMultiplier = 1;
     [SerializeField] int maxBounces = 2;
     [SerializeField] Vector2 inputDirection;
 
