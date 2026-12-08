@@ -281,17 +281,6 @@ public partial class @PlayerActions: IInputActionCollection2, IDisposable
                     ""action"": ""AimDirection"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
-                },
-                {
-                    ""name"": """",
-                    ""id"": ""8359844e-d54c-46e8-8687-6f97c7100f64"",
-                    ""path"": ""<Mouse>/delta"",
-                    ""interactions"": """",
-                    ""processors"": """",
-                    ""groups"": """",
-                    ""action"": ""AimDirection"",
-                    ""isComposite"": false,
-                    ""isPartOfComposite"": false
                 }
             ]
         }

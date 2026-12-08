@@ -22,7 +22,8 @@ public class PlayerController : MonoBehaviour
     [SerializeField] float aerialMoveSpeed = 9;
     [SerializeField] float aerialAcceleration = 180;
 
-    [Header("Jump")][SerializeField] float gravity = 50;
+    [Header("Jump")]
+    [SerializeField] float gravity = 50;
     [SerializeField] float jumpForce = 16;
     [SerializeField] float minimalJumpForce = 6;
     [SerializeField] float jumpBufferInSeconds = 0.19f;
@@ -32,11 +33,13 @@ public class PlayerController : MonoBehaviour
     [SerializeField] float coyoteTime = 0.1f;
     [SerializeField] float terminalVelocity = 27f;
 
-    [Header("Dash")][SerializeField] float dashSpeed = 27;
+    [Header("Dash")]
+    [SerializeField] float dashSpeed = 27;
     [SerializeField] float dashDuration = 0.2f;
     [SerializeField] float dashCooldown = 0.56f;
 
-    [Header("Wall")][SerializeField] float wallSlideSpeed = 20;
+    [Header("Wall")]
+    [SerializeField] float wallSlideSpeed = 20;
     [SerializeField] float wallJumpHeight = 20;
     [SerializeField] float wallJumpSpeed = 50;
     [SerializeField] float wallGrabSpeedDecreaseMultiplier = 1;
@@ -86,7 +89,7 @@ public class PlayerController : MonoBehaviour
 
     public void StunPlayer()
     {
-        Debug.Log("Hej jag träffade spelaremn");
+        //Debug.Log("Hej jag träffade spelaremn");
         StartCoroutine(DuringStun(stunTime));
     }
 
@@ -164,7 +167,7 @@ public class PlayerController : MonoBehaviour
     // Capture input in the input update loop, physics may run less often. chatgpt ass comment
     void Update()
     {
-        Debug.Log(_healthManager.currentHealth);
+        //Debug.Log(_healthManager.currentHealth);
 
         _input = _inputHandler.GetPlayerInput();
 
