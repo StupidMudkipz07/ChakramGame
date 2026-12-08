@@ -1308,8 +1308,36 @@ PrefabInstance:
       value: 0.4
       objectReference: {fileID: 0}
     - target: {fileID: 7320095268132191909, guid: 46dd3f283c1a46049a6b0716b08448ec, type: 3}
+      propertyPath: dashSpeed
+      value: 21
+      objectReference: {fileID: 0}
+    - target: {fileID: 7320095268132191909, guid: 46dd3f283c1a46049a6b0716b08448ec, type: 3}
+      propertyPath: dashCooldown
+      value: 0.13
+      objectReference: {fileID: 0}
+    - target: {fileID: 7320095268132191909, guid: 46dd3f283c1a46049a6b0716b08448ec, type: 3}
+      propertyPath: dashDuration
+      value: 0.22
+      objectReference: {fileID: 0}
+    - target: {fileID: 7320095268132191909, guid: 46dd3f283c1a46049a6b0716b08448ec, type: 3}
+      propertyPath: aerialMoveSpeed
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 7320095268132191909, guid: 46dd3f283c1a46049a6b0716b08448ec, type: 3}
       propertyPath: terminalVelocity
-      value: 20
+      value: 19
+      objectReference: {fileID: 0}
+    - target: {fileID: 7320095268132191909, guid: 46dd3f283c1a46049a6b0716b08448ec, type: 3}
+      propertyPath: groundedMoveSpeed
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 7320095268132191909, guid: 46dd3f283c1a46049a6b0716b08448ec, type: 3}
+      propertyPath: aerialAcceleration
+      value: 140
+      objectReference: {fileID: 0}
+    - target: {fileID: 7320095268132191909, guid: 46dd3f283c1a46049a6b0716b08448ec, type: 3}
+      propertyPath: groundedAcceleration
+      value: 160
       objectReference: {fileID: 0}
     - target: {fileID: 7320095268132191909, guid: 46dd3f283c1a46049a6b0716b08448ec, type: 3}
       propertyPath: ContiniousWalk.m_PersistentCalls.m_Calls.Array.size
@@ -253039,7 +253067,7 @@ Transform:
   m_GameObject: {fileID: 1902053966}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 2.349, y: 0, z: 7.8}
+  m_LocalPosition: {x: 0, y: 0, z: 7.8}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -253058,9 +253086,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TrajectoryController
   raycastCheckLength: 40
-  widthMultiplier: 1
+  widthMultiplier: 0.2
   maxBounces: 4
-  inputDirection: {x: 5, y: 85.42}
+  inputDirection: {x: 5, y: 10.3}
 --- !u!120 &1902053969
 LineRenderer:
   serializedVersion: 3
@@ -253120,14 +253148,23 @@ LineRenderer:
       serializedVersion: 2
       m_Curve:
       - serializedVersion: 3
-        time: 0
-        value: 1
-        inSlope: 0
-        outSlope: 0
+        time: 0.2244457
+        value: 0.23077193
+        inSlope: -0.000018211464
+        outSlope: -0.000018211464
         tangentMode: 0
         weightedMode: 0
         inWeight: 0.33333334
-        outWeight: 0.33333334
+        outWeight: 0.21990116
+      - serializedVersion: 3
+        time: 1
+        value: 0.070510864
+        inSlope: -0.53093326
+        outSlope: -0.53093326
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0.18681662
+        outWeight: 0
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
