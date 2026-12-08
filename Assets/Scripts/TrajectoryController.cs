@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 public class TrajectoryController : MonoBehaviour
 {
@@ -9,7 +10,8 @@ public class TrajectoryController : MonoBehaviour
     LineRenderer lineRenderer;
 
     [Header("Raycast")]
-    [SerializeField] float raycastCheckLength = 1f;
+    [FormerlySerializedAs("raycastCheckLength")]
+    [SerializeField] float totalLineLength = 1f;
     [SerializeField] int maxBounces = 2;
     [SerializeField] Vector2 inputDirection;
 
@@ -48,15 +50,23 @@ public class TrajectoryController : MonoBehaviour
         rayPoints.Add(start);
 
         Vector2 segmentOrigin = start;
+        float traveledDistance = 0f;
         int bounceLimit = Mathf.Max(0, maxBounces);
 
         // There is one initial ray segment in addition to the allowed bounces.
         for (int bounceIndex = 0; bounceIndex <= bounceLimit; bounceIndex++)
         {
-            RaycastHit2D hit = GetClosestRaycastHit(segmentOrigin, direction);
+            float offsetFromLastPoint = Vector2.Distance(rayPoints[rayPoints.Count - 1], segmentOrigin);
+            float remainingLength = totalLineLength - traveledDistance - offsetFromLastPoint;
+            if (remainingLength <= 0f)
+            {
+                break;
+            }
+
+            RaycastHit2D hit = GetClosestRaycastHit(segmentOrigin, direction, remainingLength);
             Vector2 endPoint = hit.collider != null
                 ? hit.point
-                : segmentOrigin + direction * raycastCheckLength;
+                : segmentOrigin + direction * remainingLength;
 
             rayPoints.Add(endPoint);
             Debug.DrawRay(segmentOrigin, endPoint - segmentOrigin,
@@ -67,6 +77,7 @@ public class TrajectoryController : MonoBehaviour
                 break;
             }
 
+            traveledDistance += Vector2.Distance(rayPoints[rayPoints.Count - 2], endPoint);
             direction = Vector2.Reflect(direction, hit.normal).normalized;
 
             // Start just beyond the surface to avoid immediately hitting it again.
@@ -88,10 +99,10 @@ public class TrajectoryController : MonoBehaviour
         }
 
         direction.Normalize();
-        RaycastHit2D hit = GetClosestRaycastHit(startPosition, direction);
+        RaycastHit2D hit = GetClosestRaycastHit(startPosition, direction, totalLineLength);
         Vector2 endPoint = hit.collider != null
             ? hit.point
-            : startPosition + direction * raycastCheckLength;
+            : startPosition + direction * totalLineLength;
         Vector2 rayVector = endPoint - startPosition;
 
         Debug.DrawRay(startPosition, rayVector,
@@ -100,11 +111,11 @@ public class TrajectoryController : MonoBehaviour
         return rayVector;
     }
 
-    RaycastHit2D GetClosestRaycastHit(Vector2 origin, Vector2 direction)
+    RaycastHit2D GetClosestRaycastHit(Vector2 origin, Vector2 direction, float maxDistance)
     {
         RaycastHit2D closestHit = default;
 
-        foreach (RaycastHit2D hit in Physics2D.RaycastAll(origin, direction, raycastCheckLength))
+        foreach (RaycastHit2D hit in Physics2D.RaycastAll(origin, direction, maxDistance))
         {
             if (hit.collider == null
                 || hit.collider.transform.root == transform.root
