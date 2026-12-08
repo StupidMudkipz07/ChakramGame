@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.Serialization;
 
 public class TrajectoryController : MonoBehaviour
 {
@@ -9,8 +8,7 @@ public class TrajectoryController : MonoBehaviour
 
     LineRenderer lineRenderer;
 
-    [Header("Raycast")] [SerializeField] float raycastCheckLength = 1f;
-    [SerializeField] float widthMultiplier = 1;
+    [SerializeField] float totalLineLength = 1f;
     [SerializeField] int maxBounces = 2;
     [SerializeField] Vector2 inputDirection;
 
@@ -19,15 +17,7 @@ public class TrajectoryController : MonoBehaviour
     void Awake()
     {
         lineRenderer = GetComponent<LineRenderer>();
-        lineRenderer.positionCount = 2;
         lineRenderer.useWorldSpace = true;
-    }
-
-    void Start()
-    {
-        Debug.Log("Left ray: " + GetRaycastVector(transform.position, Vector2.left));
-        Debug.Log("Up ray: " + GetRaycastVector(transform.position, Vector2.up));
-        Debug.Log("Right ray: " + GetRaycastVector(transform.position, Vector2.right));
     }
 
     void FixedUpdate()
@@ -37,14 +27,18 @@ public class TrajectoryController : MonoBehaviour
 
     void UpdateLineRenderer(Vector2 start, Vector2 direction)
     {
-        //strunta i det om värdet är för litet
         if (direction.sqrMagnitude < DirectionEpsilon)
         {
             lineRenderer.positionCount = 0;
             return;
         }
 
-        direction.Normalize();
+        BuildRayPath(start, direction.normalized);
+        ApplyRayPathToLineRenderer();
+    }
+
+    void BuildRayPath(Vector2 start, Vector2 direction)
+    {
         rayPoints.Clear();
         rayPoints.Add(start);
 
@@ -53,7 +47,7 @@ public class TrajectoryController : MonoBehaviour
         int bounceLimit = Mathf.Max(0, maxBounces);
 
         // There is one initial ray segment in addition to the allowed bounces.
-        for (int bounceIndex = 0; bounceIndex <= bounceLimit; bounceIndex++)
+        for (int i = 0; i <= bounceLimit; i++)
         {
             float offsetFromLastPoint = Vector2.Distance(rayPoints[rayPoints.Count - 1], segmentOrigin);
             float remainingLength = totalLineLength - traveledDistance - offsetFromLastPoint;
@@ -62,7 +56,7 @@ public class TrajectoryController : MonoBehaviour
                 break;
             }
 
-            RaycastHit2D hit = GetClosestRaycastHit(segmentOrigin, direction, remainingLength);
+            RaycastHit2D hit = GetClosestRaycastHit(origin: segmentOrigin, direction: direction, maxDistance: remainingLength);
             Vector2 endPoint = hit.collider != null
                 ? hit.point
                 : segmentOrigin + direction * remainingLength;
@@ -71,7 +65,7 @@ public class TrajectoryController : MonoBehaviour
             Debug.DrawRay(segmentOrigin, endPoint - segmentOrigin,
                 hit.collider != null ? Color.red : Color.green, 0.1f);
 
-            if (hit.collider == null || bounceIndex == bounceLimit)
+            if (hit.collider == null || i == bounceLimit)
             {
                 break;
             }
@@ -82,32 +76,15 @@ public class TrajectoryController : MonoBehaviour
             // Start just beyond the surface to avoid immediately hitting it again.
             segmentOrigin = endPoint + direction * SurfaceOffset;
         }
-
-        lineRenderer.positionCount = rayPoints.Count;
-        for (int pointIndex = 0; pointIndex < rayPoints.Count; pointIndex++)
-        {
-            lineRenderer.SetPosition(pointIndex, rayPoints[pointIndex]);
-        }
     }
 
-    Vector2 GetRaycastVector(Vector2 startPosition, Vector2 direction)
+    void ApplyRayPathToLineRenderer()
     {
-        if (direction.sqrMagnitude < DirectionEpsilon)
+        lineRenderer.positionCount = rayPoints.Count;
+        for (int i = 0; i < rayPoints.Count; i++)
         {
-            return Vector2.zero;
+            lineRenderer.SetPosition(i, rayPoints[i]);
         }
-
-        direction.Normalize();
-        RaycastHit2D hit = GetClosestRaycastHit(startPosition, direction, totalLineLength);
-        Vector2 endPoint = hit.collider != null
-            ? hit.point
-            : startPosition + direction * totalLineLength;
-        Vector2 rayVector = endPoint - startPosition;
-
-        Debug.DrawRay(startPosition, rayVector,
-            hit.collider != null ? Color.red : Color.green, 0.1f);
-
-        return rayVector;
     }
 
     RaycastHit2D GetClosestRaycastHit(Vector2 origin, Vector2 direction, float maxDistance)
