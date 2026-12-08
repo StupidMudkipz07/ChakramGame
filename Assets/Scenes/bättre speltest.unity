@@ -253057,8 +253057,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bcc78a924249a3143b831b188fcac89d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TrajectoryController
-  raycastCheckLength: 1
-  vector2: {x: 5, y: 85.42}
+  raycastCheckLength: 40
+  maxBounces: 4
+  inputDirection: {x: 5, y: 85.42}
 --- !u!120 &1902053969
 LineRenderer:
   serializedVersion: 3
