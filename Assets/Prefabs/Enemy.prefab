@@ -207,7 +207,7 @@ GameObject:
   - component: {fileID: 8933602880654452822}
   - component: {fileID: 7911307542878226177}
   - component: {fileID: 2126218695141164659}
-  m_Layer: 8
+  m_Layer: 0
   m_Name: DealDamageBox
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -300,7 +300,7 @@ GameObject:
   - component: {fileID: 4949375877672966918}
   - component: {fileID: 8934685364930473768}
   - component: {fileID: 7322955478483973932}
-  m_Layer: 8
+  m_Layer: 0
   m_Name: TakeDamageBox
   m_TagString: Enemy
   m_Icon: {fileID: 0}

@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 9123755798535245256}
   - component: {fileID: 3276624232405013009}
   - component: {fileID: 314230181028034337}
-  m_Layer: 7
+  m_Layer: 0
   m_Name: EnemyHitbox
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -96,7 +96,7 @@ GameObject:
   - component: {fileID: 8021870592756364542}
   - component: {fileID: 7430807230372459125}
   - component: {fileID: 2639159548570513166}
-  m_Layer: 7
+  m_Layer: 0
   m_Name: Chakram
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -229,7 +229,7 @@ GameObject:
   m_Component:
   - component: {fileID: 106352121485902286}
   - component: {fileID: 5501575311481914086}
-  m_Layer: 7
+  m_Layer: 0
   m_Name: ChakramSprite
   m_TagString: Untagged
   m_Icon: {fileID: 0}

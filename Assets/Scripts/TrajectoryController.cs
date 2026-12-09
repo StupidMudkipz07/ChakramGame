@@ -7,10 +7,14 @@ public class TrajectoryController : MonoBehaviour
     const float SurfaceOffset = 0.001f;
 
     LineRenderer lineRenderer;
+    [SerializeField] InputHandler _inputHandler;
+    PlayerInput _input;
 
     [SerializeField] float totalLineLength = 1f;
     [SerializeField] int maxBounces = 2;
     [SerializeField] Vector2 inputDirection;
+    //doesnt work
+    [SerializeField] LayerMask surfaceBounceLayer;
 
     List<Vector3> rayPoints = new List<Vector3>();
 
@@ -20,9 +24,14 @@ public class TrajectoryController : MonoBehaviour
         lineRenderer.useWorldSpace = true;
     }
 
+    void Update()
+    {
+        _input = _inputHandler.GetPlayerInput();
+    }
+
     void FixedUpdate()
     {
-        UpdateLineRenderer(transform.position, inputDirection);
+        UpdateLineRenderer(transform.position, _input.AimDirection);
     }
 
     void UpdateLineRenderer(Vector2 start, Vector2 direction)
@@ -91,6 +100,7 @@ public class TrajectoryController : MonoBehaviour
     {
         RaycastHit2D closestHit = default;
 
+        //gå igegom alla objekt som träffades av rayen
         foreach (RaycastHit2D hit in Physics2D.RaycastAll(origin, direction, maxDistance))
         {
             if (hit.collider == null
@@ -102,7 +112,8 @@ public class TrajectoryController : MonoBehaviour
 
             if (closestHit.collider == null || hit.distance < closestHit.distance)
             {
-                closestHit = hit;
+                //3 represents the "solid" player
+                if (hit.collider.gameObject.layer == 3) closestHit = hit;
             }
         }
 

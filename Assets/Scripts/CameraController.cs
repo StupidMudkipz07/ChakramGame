@@ -22,7 +22,7 @@ public class CameraController : MonoBehaviour
         Vector2 KÖTTIGASTEiNPUTEN = _input.AimDirection; //kanske ta bort normalized
         Vector3 KöttigInput = new(KÖTTIGASTEiNPUTEN.x * AimLengthDifference,KÖTTIGASTEiNPUTEN.y * AimLengthDifference, 0);
 
-        Vector3 targetPosition = _target.position + KöttigInput;
+        Vector3 targetPosition = _target.position;
         Vector3 newPosition = Vector3.Lerp(transform.position, targetPosition + _offset, _smoothing * Time.deltaTime);
         transform.position = newPosition;
     }

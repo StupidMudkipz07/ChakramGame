@@ -1239,6 +1239,14 @@ PrefabInstance:
       propertyPath: aimVectorDeadZone
       value: 0.5
       objectReference: {fileID: 0}
+    - target: {fileID: 1071175080687535716, guid: 46dd3f283c1a46049a6b0716b08448ec, type: 3}
+      propertyPath: leftStickDeadZone
+      value: 0.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 1071175080687535716, guid: 46dd3f283c1a46049a6b0716b08448ec, type: 3}
+      propertyPath: rightStickDeadZone
+      value: 0.23
+      objectReference: {fileID: 0}
     - target: {fileID: 1609189136722801192, guid: 46dd3f283c1a46049a6b0716b08448ec, type: 3}
       propertyPath: DashAudioSource
       value: 
@@ -1269,11 +1277,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5244456469492777107, guid: 46dd3f283c1a46049a6b0716b08448ec, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -24.58
+      value: -6.16
       objectReference: {fileID: 0}
     - target: {fileID: 5244456469492777107, guid: 46dd3f283c1a46049a6b0716b08448ec, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.782
+      value: 1.27
       objectReference: {fileID: 0}
     - target: {fileID: 5244456469492777107, guid: 46dd3f283c1a46049a6b0716b08448ec, type: 3}
       propertyPath: m_LocalPosition.z
@@ -1316,6 +1324,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1896734478}
     - target: {fileID: 7320095268132191909, guid: 46dd3f283c1a46049a6b0716b08448ec, type: 3}
+      propertyPath: gravity
+      value: 47
+      objectReference: {fileID: 0}
+    - target: {fileID: 7320095268132191909, guid: 46dd3f283c1a46049a6b0716b08448ec, type: 3}
       propertyPath: respawn
       value: 
       objectReference: {fileID: 698595606}
@@ -1326,6 +1338,10 @@ PrefabInstance:
     - target: {fileID: 7320095268132191909, guid: 46dd3f283c1a46049a6b0716b08448ec, type: 3}
       propertyPath: dashSpeed
       value: 21
+      objectReference: {fileID: 0}
+    - target: {fileID: 7320095268132191909, guid: 46dd3f283c1a46049a6b0716b08448ec, type: 3}
+      propertyPath: coyoteTime
+      value: 0.067
       objectReference: {fileID: 0}
     - target: {fileID: 7320095268132191909, guid: 46dd3f283c1a46049a6b0716b08448ec, type: 3}
       propertyPath: dashCooldown
@@ -1340,6 +1356,14 @@ PrefabInstance:
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 7320095268132191909, guid: 46dd3f283c1a46049a6b0716b08448ec, type: 3}
+      propertyPath: hangTimeGravity
+      value: -9
+      objectReference: {fileID: 0}
+    - target: {fileID: 7320095268132191909, guid: 46dd3f283c1a46049a6b0716b08448ec, type: 3}
+      propertyPath: minimalJumpForce
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 7320095268132191909, guid: 46dd3f283c1a46049a6b0716b08448ec, type: 3}
       propertyPath: terminalVelocity
       value: 19
       objectReference: {fileID: 0}
@@ -1348,12 +1372,20 @@ PrefabInstance:
       value: 9
       objectReference: {fileID: 0}
     - target: {fileID: 7320095268132191909, guid: 46dd3f283c1a46049a6b0716b08448ec, type: 3}
+      propertyPath: hangTimeInSeconds
+      value: 0.09
+      objectReference: {fileID: 0}
+    - target: {fileID: 7320095268132191909, guid: 46dd3f283c1a46049a6b0716b08448ec, type: 3}
       propertyPath: aerialAcceleration
-      value: 140
+      value: 130
+      objectReference: {fileID: 0}
+    - target: {fileID: 7320095268132191909, guid: 46dd3f283c1a46049a6b0716b08448ec, type: 3}
+      propertyPath: jumpBufferInSeconds
+      value: 0.1
       objectReference: {fileID: 0}
     - target: {fileID: 7320095268132191909, guid: 46dd3f283c1a46049a6b0716b08448ec, type: 3}
       propertyPath: groundedAcceleration
-      value: 160
+      value: 150
       objectReference: {fileID: 0}
     - target: {fileID: 7320095268132191909, guid: 46dd3f283c1a46049a6b0716b08448ec, type: 3}
       propertyPath: ContiniousWalk.m_PersistentCalls.m_Calls.Array.size
@@ -1361,6 +1393,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7478666395217934460, guid: 46dd3f283c1a46049a6b0716b08448ec, type: 3}
       propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7741682893153825744, guid: 46dd3f283c1a46049a6b0716b08448ec, type: 3}
+      propertyPath: m_Layer
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7820504547833480479, guid: 46dd3f283c1a46049a6b0716b08448ec, type: 3}
@@ -1384,7 +1420,8 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 8207823422483738197, guid: 46dd3f283c1a46049a6b0716b08448ec, type: 3}
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 5471722191240930761, guid: 46dd3f283c1a46049a6b0716b08448ec, type: 3}
       insertIndex: -1
@@ -253177,7 +253214,7 @@ GameObject:
   - component: {fileID: 1902053967}
   - component: {fileID: 1902053969}
   - component: {fileID: 1902053968}
-  m_Layer: 2
+  m_Layer: 3
   m_Name: Line
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -253211,10 +253248,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bcc78a924249a3143b831b188fcac89d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TrajectoryController
-  raycastCheckLength: 40
-  widthMultiplier: 0.2
+  _inputHandler: {fileID: 1699090155}
+  totalLineLength: 40
   maxBounces: 4
   inputDirection: {x: 5, y: 10.3}
+  surfaceBounceLayer:
+    serializedVersion: 2
+    m_Bits: 8
 --- !u!120 &1902053969
 LineRenderer:
   serializedVersion: 3
@@ -253266,7 +253306,7 @@ LineRenderer:
   m_MaskInteraction: 0
   m_Positions:
   - {x: -24.5345, y: 0.7678139, z: 0}
-  - {x: -18.53, y: 0.7678139, z: 0}
+  - {x: -10.59, y: 1.2, z: 0}
   m_Parameters:
     serializedVersion: 3
     widthMultiplier: 1
@@ -253586,6 +253626,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 3347234720762767503, guid: 4866462d3b02d0f4da2db488cb14c52d, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4252935121900643114, guid: 4866462d3b02d0f4da2db488cb14c52d, type: 3}
       propertyPath: m_LocalPosition.x
       value: 46.55
@@ -253631,6 +253675,10 @@ PrefabInstance:
       value: Chakram
       objectReference: {fileID: 0}
     - target: {fileID: 6891404099137208490, guid: 4866462d3b02d0f4da2db488cb14c52d, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6891404099137208490, guid: 4866462d3b02d0f4da2db488cb14c52d, type: 3}
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
@@ -253641,6 +253689,10 @@ PrefabInstance:
     - target: {fileID: 7430807230372459125, guid: 4866462d3b02d0f4da2db488cb14c52d, type: 3}
       propertyPath: catchCooldown
       value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 9050816827941266095, guid: 4866462d3b02d0f4da2db488cb14c52d, type: 3}
+      propertyPath: m_Layer
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

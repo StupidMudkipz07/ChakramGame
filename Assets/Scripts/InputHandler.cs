@@ -23,9 +23,8 @@ public class InputHandler : MonoBehaviour
 {
     PlayerActions _inputActions;
 
-    [SerializeField] float moveVectorDeadZone = 0.5f;
-
-    [SerializeField] float aimVectorDeadZone = 0.5f;
+    [SerializeField] float leftStickDeadZone = 0.6f;
+    [SerializeField] float rightStickDeadZone = 0.1f;
 
     void Start()
     {
@@ -55,14 +54,12 @@ public class InputHandler : MonoBehaviour
             AimDirection = input.AimDirection.ReadValue<Vector2>()
         };
 
-        //dont accept too small vectors
-        if (playerInput.Move.magnitude < moveVectorDeadZone)
+        if (playerInput.Move.sqrMagnitude < leftStickDeadZone)
         {
             playerInput.Move = Vector2.zero;
         }
 
-        //dont accept too small vectors
-        if (playerInput.AimDirection.magnitude < aimVectorDeadZone)
+        if (playerInput.AimDirection.sqrMagnitude < rightStickDeadZone)
         {
             playerInput.AimDirection = Vector2.zero;
         }
