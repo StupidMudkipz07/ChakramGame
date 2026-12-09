@@ -95,7 +95,6 @@ GameObject:
   - component: {fileID: 2247974151013339144}
   - component: {fileID: 8021870592756364542}
   - component: {fileID: 7430807230372459125}
-  - component: {fileID: 2639159548570513166}
   m_Layer: 0
   m_Name: Chakram
   m_TagString: Untagged
@@ -199,26 +198,10 @@ MonoBehaviour:
   slowdownCooldown: 4
   slowdownAmount: 5
   setGravity: 3
-  PlayerCheck: {fileID: 2639159548570513166}
+  PlayerCheck: {fileID: 0}
   _rb: {fileID: 2247974151013339144}
   FollowTarget: {fileID: 0}
   IsConnectedToTarget: 0
---- !u!114 &2639159548570513166
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6891404099137208490}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d2389aa7ab7b324439a61ae8f8750d85, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CollisionChecker
-  IsTouching: 0
-  targetLayer:
-    serializedVersion: 2
-    m_Bits: 1
 --- !u!1 &9050816827941266095
 GameObject:
   m_ObjectHideFlags: 0

@@ -2,15 +2,26 @@ using UnityEngine;
 
 public static class KättarMath
 {
-    static Vector2[] directions;
 
+    //takes normalized input and returns closest eighth direction 
     public static Vector2 GetClosestEightDirection(Vector2 input)
     {
-        switch (input)
+        // check 1,1
+        if ((input.x < 1 && input.x > 0)
+            && input.y < 1 && input.y > 0)
         {
-
-               
-
+            return new(1, 1);
+        }
+        //check 1,0
+        else if((input.x < 1 && input.x > 0)
+                && input.y < 1 && input.y > 0)
+        {
+            
+        }
+        else if((input.x > -1 && input.x < 0)
+                && (input.y > -1 && input.y < 0))
+        {
+            return new(-1, -1);
         }
 
 

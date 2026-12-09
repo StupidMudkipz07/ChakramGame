@@ -13,7 +13,7 @@ public class ChakramController : MonoBehaviour
     [SerializeField] float setGravity = 1;
 
     [Header("References")]
-    [SerializeField] CollisionChecker PlayerCheck;
+    [SerializeField] CollisionEvent PlayerCheck;
     [SerializeField] Rigidbody2D _rb;
     [SerializeField] Transform FollowTarget;
 
