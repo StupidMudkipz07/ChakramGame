@@ -26,8 +26,6 @@ public class ArrowController : MonoBehaviour
             direction = _input.AimDirection;
         }
 
-        
-
         direction.Normalize(); 
         // vector2 to degrees                                                      matte sloppet
         float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;

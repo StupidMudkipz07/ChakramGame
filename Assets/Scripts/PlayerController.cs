@@ -15,6 +15,7 @@ public enum PlayerState
 
 public class PlayerController : MonoBehaviour
 {
+    #region stats
     [Header("Move")]
     [SerializeField] float health = 5;
     [SerializeField] float groundedMoveSpeed = 10;
@@ -163,8 +164,10 @@ public class PlayerController : MonoBehaviour
 
         _healthManager.currentHealth = health;
     }
+    
+    #endregion
 
-    // Capture input in the input update loop, physics may run less often. chatgpt ass comment
+    // Catch input in the input update loop
     void Update()
     {
         //Debug.Log(_healthManager.currentHealth);
@@ -230,7 +233,13 @@ public class PlayerController : MonoBehaviour
 
     void Grounded()
     {
-        velocity.x = Mathf.MoveTowards(velocity.x, _input.Move.x * groundedMoveSpeed, groundedAcceleration * Time.fixedDeltaTime);
+        //make into 
+        float direction;
+        if (_input.Move.x > 0) direction = 1;
+        else if (_input.Move.x < 0) direction = -1;
+        else direction = 0; 
+        
+        velocity.x = Mathf.MoveTowards(velocity.x, direction * groundedMoveSpeed, groundedAcceleration * Time.fixedDeltaTime);
         velocity.y = 0;
         _coyoteTimer = coyoteTime;
         _availableDash = true;

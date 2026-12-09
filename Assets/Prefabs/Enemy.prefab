@@ -207,7 +207,7 @@ GameObject:
   - component: {fileID: 8933602880654452822}
   - component: {fileID: 7911307542878226177}
   - component: {fileID: 2126218695141164659}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: DealDamageBox
   m_TagString: Untagged
   m_Icon: {fileID: 0}

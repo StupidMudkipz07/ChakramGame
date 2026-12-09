@@ -31,7 +31,7 @@ public class TrajectoryController : MonoBehaviour
 
     void FixedUpdate()
     {
-        UpdateLineRenderer(transform.position, KättarMath.GetClosestEightDirection(_input.AimDirection.normalized));
+        UpdateLineRenderer(transform.position, KättarMath.GetClosestEightDirection(_input.Move.normalized));
     }
 
     void UpdateLineRenderer(Vector2 start, Vector2 direction)
