@@ -1259,6 +1259,10 @@ PrefabInstance:
       propertyPath: footStepAudioSource
       value: 
       objectReference: {fileID: 871992309}
+    - target: {fileID: 1609189136722801192, guid: 46dd3f283c1a46049a6b0716b08448ec, type: 3}
+      propertyPath: WallSlideAudioSource
+      value: 
+      objectReference: {fileID: 871992311}
     - target: {fileID: 1870587458617708222, guid: 46dd3f283c1a46049a6b0716b08448ec, type: 3}
       propertyPath: m_Resource
       value: 
@@ -1405,7 +1409,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7820504547833480479, guid: 46dd3f283c1a46049a6b0716b08448ec, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8003567281815502546, guid: 46dd3f283c1a46049a6b0716b08448ec, type: 3}
       propertyPath: m_Size.x
@@ -9625,8 +9629,8 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: 754150c6b2b45cb49b151de672f43fbb, type: 3}
-  m_PlayOnAwake: 1
+  m_Resource: {fileID: 8300000, guid: 7f65c84e25b0080469b72af48b56e7ea, type: 3}
+  m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
   Loop: 0
