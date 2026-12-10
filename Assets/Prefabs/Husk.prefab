@@ -438,7 +438,7 @@ GameObject:
   - component: {fileID: 3870184448762038558}
   - component: {fileID: 7330843576460050028}
   m_Layer: 6
-  m_Name: Enemy
+  m_Name: Husk
   m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

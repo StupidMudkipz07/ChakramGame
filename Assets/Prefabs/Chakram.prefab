@@ -95,6 +95,7 @@ GameObject:
   - component: {fileID: 2247974151013339144}
   - component: {fileID: 8021870592756364542}
   - component: {fileID: 7430807230372459125}
+  - component: {fileID: 7474218206024809910}
   m_Layer: 0
   m_Name: Chakram
   m_TagString: Untagged
@@ -110,7 +111,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6891404099137208490}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -1.478, y: -0.517, z: -0.1}
   m_LocalScale: {x: 2, y: 2, z: 1}
   m_ConstrainProportionsScale: 0
@@ -194,14 +195,36 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2e07cee64eae1354a94a1875c52a6acf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ChakramController
-  catchCooldown: 1
+  catchCooldown: 0.5
   slowdownCooldown: 4
   slowdownAmount: 5
   setGravity: 3
-  PlayerCheck: {fileID: 0}
+  PlayerCheck: {fileID: 7474218206024809910}
   _rb: {fileID: 2247974151013339144}
   FollowTarget: {fileID: 0}
   IsConnectedToTarget: 0
+--- !u!114 &7474218206024809910
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6891404099137208490}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 72db11190a9f29b4a85ad0a0548066fb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CollisionEvent
+  IsTouching: 0
+  targetLayer:
+    serializedVersion: 2
+    m_Bits: 1
+  OnTouching:
+    m_PersistentCalls:
+      m_Calls: []
+  OnLeaving:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &9050816827941266095
 GameObject:
   m_ObjectHideFlags: 0

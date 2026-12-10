@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class EnemyChecker : MonoBehaviour
+public class DamageChecker : MonoBehaviour
 {
     [SerializeField] float damage = 1;
     [SerializeField] string TagToLookFor;

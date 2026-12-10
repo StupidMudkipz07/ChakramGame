@@ -16,15 +16,14 @@ public enum PlayerState
 public class PlayerController : MonoBehaviour
 {
     #region stats
-    [Header("Move")]
-    [SerializeField] float health = 5;
+
+    [Header("Move")] [SerializeField] float health = 5;
     [SerializeField] float groundedMoveSpeed = 10;
     [SerializeField] float groundedAcceleration = 400;
     [SerializeField] float aerialMoveSpeed = 9;
     [SerializeField] float aerialAcceleration = 180;
 
-    [Header("Jump")]
-    [SerializeField] float gravity = 50;
+    [Header("Jump")] [SerializeField] float gravity = 50;
     [SerializeField] float jumpForce = 16;
     [SerializeField] float minimalJumpForce = 6;
     [SerializeField] float jumpBufferInSeconds = 0.19f;
@@ -34,27 +33,24 @@ public class PlayerController : MonoBehaviour
     [SerializeField] float coyoteTime = 0.1f;
     [SerializeField] float terminalVelocity = 27f;
 
-    [Header("Dash")]
-    [SerializeField] float dashSpeed = 27;
+    [Header("Dash")] [SerializeField] float dashSpeed = 27;
     [SerializeField] float dashDuration = 0.2f;
-    [SerializeField] float dashCooldown = 0.56f;
+    [SerializeField] float dashCooldown = 0.1f;
 
-    [Header("Wall")]
-    [SerializeField] float wallSlideSpeed = 20;
+    [Header("Wall")] [SerializeField] float wallSlideSpeed = 20;
     [SerializeField] float wallJumpHeight = 20;
     [SerializeField] float wallJumpSpeed = 50;
     [SerializeField] float wallGrabSpeedDecreaseMultiplier = 1;
 
 
-    [Header("stun")]
-    [SerializeField] Vector2 stunVelocity;
+    [Header("stun")] [SerializeField] Vector2 stunVelocity;
     [SerializeField] float stunTime;
 
-    [Header("Chakram")]
-    [SerializeField] float ChakramThrowSpeed;
+    [Header("Chakram")] [SerializeField] float ChakramThrowSpeed;
 
-    [Header("References")]
-    [SerializeField] Rigidbody2D _rb;
+    [Header("References")] [SerializeField]
+    Rigidbody2D _rb;
+
     [SerializeField] CollisionEvent _groundCheck;
     [SerializeField] CollisionEvent _roofCheck;
     [SerializeField] CollisionEvent _leftWallCheck;
@@ -63,8 +59,9 @@ public class PlayerController : MonoBehaviour
     [SerializeField] InputHandler _inputHandler;
     [SerializeField] ChakramController chakram;
 
-    [Header("Debug stats")]
-    [SerializeField] bool _availableDash = false;
+    [Header("Debug stats")] [SerializeField]
+    bool _availableDash = false;
+
     [SerializeField] Vector2 _facingDirection;
     float _jumpBufferTime;
     float _hangTimer;
@@ -211,10 +208,7 @@ public class PlayerController : MonoBehaviour
     {
         if (_input.Throw && chakram.IsConnectedToTarget && !_isDashing)
         {
-            Vector2 direction;
-
-            direction = _input.Move;
-
+            Vector2 direction = _input.Move.sqrMagnitude > 0.01f ? direction = _input.Move : FacingDirection;
             //Ska chakram kastet vara baserat på spelarens speed? 
             chakram.Throw(direction.normalized * ChakramThrowSpeed);
             OnThrow.Invoke();
@@ -337,7 +331,6 @@ public class PlayerController : MonoBehaviour
     {
         _hasJumped = false;
         OnTouchingGround.Invoke();
-
     }
 
     void ExecuteJump()
@@ -449,6 +442,7 @@ public class PlayerController : MonoBehaviour
             //Debug.Log("touching right wall");
             return Vector2.right;
         }
+
         return Vector2.zero;
     }
 

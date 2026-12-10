@@ -2,7 +2,7 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.Serialization;
 
-public class EnemyComtroller : MonoBehaviour
+public class HuskController : MonoBehaviour
 {
     [Header("Stats")][SerializeField] float moveSpeed = 10;
     [SerializeField] float gravity = 10;
@@ -73,7 +73,6 @@ public class EnemyComtroller : MonoBehaviour
 
    void Kill()
     {
-        HejJagHeterStatisk.PlaySlop.Invoke();
         Destroy(gameObject);
     }
 
