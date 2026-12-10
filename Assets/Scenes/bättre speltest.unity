@@ -1275,6 +1275,10 @@ PrefabInstance:
       propertyPath: m_BodyType
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5099604769781873089, guid: 46dd3f283c1a46049a6b0716b08448ec, type: 3}
+      propertyPath: m_Constraints
+      value: 4
+      objectReference: {fileID: 0}
     - target: {fileID: 5244456469492777107, guid: 46dd3f283c1a46049a6b0716b08448ec, type: 3}
       propertyPath: m_LocalScale.x
       value: 1
@@ -1409,7 +1413,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7820504547833480479, guid: 46dd3f283c1a46049a6b0716b08448ec, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8003567281815502546, guid: 46dd3f283c1a46049a6b0716b08448ec, type: 3}
       propertyPath: m_Size.x
@@ -252238,8 +252242,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CameraController
   _target: {fileID: 763033743}
   _offset: {x: 0, y: 1, z: -20}
-  _smoothing: 3.67
+  _smoothing: 3.19
   AimLengthDifference: 6.7
+  AimSmooting: 2.07
   _inputHandler: {fileID: 1699090155}
 --- !u!1001 &1676607873
 PrefabInstance:
@@ -253288,7 +253293,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &1902053967
 Transform:
   m_ObjectHideFlags: 0

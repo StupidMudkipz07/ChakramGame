@@ -164,7 +164,7 @@ public class PlayerController : MonoBehaviour
 
         _healthManager.currentHealth = health;
     }
-    
+
     #endregion
 
     // Catch input in the input update loop
@@ -212,14 +212,8 @@ public class PlayerController : MonoBehaviour
         if (_input.Throw && chakram.IsConnectedToTarget && !_isDashing)
         {
             Vector2 direction;
-            if (_input.AimDirection == Vector2.zero)
-            {
-                direction = _facingDirection;
-            }
-            else
-            {
-                direction = _input.AimDirection;
-            }
+
+            direction = _input.Move;
 
             //Ska chakram kastet vara baserat på spelarens speed? 
             chakram.Throw(direction.normalized * ChakramThrowSpeed);
@@ -231,15 +225,21 @@ public class PlayerController : MonoBehaviour
 
     #region Movement
 
-    void Grounded()
+    void MoveHorizontally(float moveSpeed, float acceleration)
     {
-        //make into 
         float direction;
         if (_input.Move.x > 0) direction = 1;
         else if (_input.Move.x < 0) direction = -1;
-        else direction = 0; 
-        
-        velocity.x = Mathf.MoveTowards(velocity.x, direction * groundedMoveSpeed, groundedAcceleration * Time.fixedDeltaTime);
+        else direction = 0;
+
+        velocity.x = Mathf.MoveTowards(velocity.x, direction * moveSpeed, acceleration * Time.fixedDeltaTime);
+    }
+
+    void Grounded()
+    {
+        //make into 
+        MoveHorizontally(groundedMoveSpeed, groundedAcceleration);
+
         velocity.y = 0;
         _coyoteTimer = coyoteTime;
         _availableDash = true;
@@ -268,7 +268,7 @@ public class PlayerController : MonoBehaviour
     void WallSlide()
     {
         //Horiztonal velocity
-        velocity.x = Mathf.MoveTowards(velocity.x, _input.Move.x * aerialMoveSpeed, aerialAcceleration * Time.fixedDeltaTime);
+        MoveHorizontally(aerialMoveSpeed, aerialAcceleration);
         ContiniousWallSlide.Invoke();
         _facingDirection = -GetWallDirection();
         _availableDash = true;
@@ -286,8 +286,7 @@ public class PlayerController : MonoBehaviour
     {
         //for all airborne states
         {
-            velocity.x = Mathf.MoveTowards(velocity.x, _input.Move.x * aerialMoveSpeed,
-                aerialAcceleration * Time.fixedDeltaTime);
+            MoveHorizontally(aerialMoveSpeed, aerialAcceleration);
 
             if (Math.Abs(_input.Move.x) > 0)
             {

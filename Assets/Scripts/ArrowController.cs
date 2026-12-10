@@ -5,7 +5,7 @@ public class ArrowController : MonoBehaviour
 {
     PlayerInput _input;
 
-    [Header("References")] 
+    [Header("References")]
     [SerializeField] PlayerController player;
     [SerializeField] InputHandler _inputHandler;
 
@@ -17,16 +17,10 @@ public class ArrowController : MonoBehaviour
     void FixedUpdate()
     {
         Vector2 direction;
-        if (_input.AimDirection == Vector2.zero)
-        {
-            direction = player.FacingDirection;
-        }
-        else
-        {
-            direction = _input.AimDirection;
-        }
 
-        direction.Normalize(); 
+        direction = _input.Move;
+
+        direction.Normalize();
         // vector2 to degrees                                                      matte sloppet
         float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
         //float angle = Mathf.Atan2(player.velocity.y, player.velocity.x) * Mathf.Rad2Deg;

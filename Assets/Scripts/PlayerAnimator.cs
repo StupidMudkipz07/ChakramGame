@@ -109,7 +109,7 @@ public class PlayerAnimator : MonoBehaviour
 
             //vänder på spriten om den inom graderna 90 - 270
             float normalizedAngle = (angle + 360f) % 360f;
-            if (normalizedAngle >= 90f && normalizedAngle <= 270f)
+            if (normalizedAngle > 90f && normalizedAngle < 270f)
             {
                 render.flipY = true;
             }
