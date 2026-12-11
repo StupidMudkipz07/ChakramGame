@@ -12,7 +12,9 @@ public class TrajectoryController : MonoBehaviour
 
     [SerializeField] float totalLineLength = 1f;
     [SerializeField] int maxBounces = 2;
+
     [SerializeField] Vector2 inputDirection;
+
     //doesnt work
     [SerializeField] LayerMask surfaceBounceLayer;
 
@@ -22,6 +24,11 @@ public class TrajectoryController : MonoBehaviour
     {
         lineRenderer = GetComponent<LineRenderer>();
         lineRenderer.useWorldSpace = true;
+    }
+
+    void Start()
+    {
+        
     }
 
     void Update()
@@ -65,7 +72,8 @@ public class TrajectoryController : MonoBehaviour
                 break;
             }
 
-            RaycastHit2D hit = GetClosestRaycastHit(origin: segmentOrigin, direction: direction, maxDistance: remainingLength);
+            RaycastHit2D hit = GetClosestRaycastHit(origin: segmentOrigin, direction: direction,
+                maxDistance: remainingLength);
             Vector2 endPoint = hit.collider != null
                 ? hit.point
                 : segmentOrigin + direction * remainingLength;

@@ -4,22 +4,20 @@ using UnityEngine.Serialization;
 
 public class HuskController : MonoBehaviour
 {
-    [Header("Stats")][SerializeField] float moveSpeed = 10;
+    [Header("Stats")]
+    [SerializeField] float moveSpeed = 10;
     [SerializeField] float gravity = 10;
     [SerializeField] float acceleration = 2;
     [SerializeField] float cameraActivateDistance = 1;
 
     [Header("References")]
-    [SerializeField]
-    HealthManager healthManager;
-    [SerializeField] Camera _camera;
-    [SerializeField] AudioSource slop;
-
+    [SerializeField] HealthManager healthManager;
     [SerializeField] Transform Target;
     [SerializeField] Rigidbody2D _rb;
     [SerializeField] CollisionChecker _groundCheck;
     [SerializeField] CollisionEvent _wallCollider;
 
+    Camera _camera;
     public Vector2 velocity;
     float _direction = 1;
     bool activated;
