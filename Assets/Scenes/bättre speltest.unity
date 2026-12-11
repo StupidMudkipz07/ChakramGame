@@ -250353,6 +250353,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 3400555302360970451, guid: e7647b05472ff38449e51575c1ec9a78, type: 3}
   m_PrefabInstance: {fileID: 1825623376}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1436779102 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8860204240586799947, guid: 37e094200e11955439a148eeea4c5b0c, type: 3}
+  m_PrefabInstance: {fileID: 4962859144041123986}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 831ccf894fd9bbb4f88772b67979591c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
 --- !u!1001 &1441449107
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -251466,7 +251477,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3d4b28f258e67d140a431dbb3bc20d0c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HejJagHeterStatisk
-  slop: {fileID: 1593937997}
 --- !u!1 &1599415065
 GameObject:
   m_ObjectHideFlags: 0
@@ -254313,6 +254323,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 11605748331269244, guid: 37e094200e11955439a148eeea4c5b0c, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 664012606894979014, guid: 37e094200e11955439a148eeea4c5b0c, type: 3}
       propertyPath: chakram
       value: 
@@ -254321,6 +254335,34 @@ PrefabInstance:
       propertyPath: respawn
       value: 
       objectReference: {fileID: 698595606}
+    - target: {fileID: 664012606894979014, guid: 37e094200e11955439a148eeea4c5b0c, type: 3}
+      propertyPath: ContiniousWalk.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 664012606894979014, guid: 37e094200e11955439a148eeea4c5b0c, type: 3}
+      propertyPath: ContiniousWalk.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 664012606894979014, guid: 37e094200e11955439a148eeea4c5b0c, type: 3}
+      propertyPath: ContiniousWalk.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1436779102}
+    - target: {fileID: 664012606894979014, guid: 37e094200e11955439a148eeea4c5b0c, type: 3}
+      propertyPath: ContiniousWalk.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 664012606894979014, guid: 37e094200e11955439a148eeea4c5b0c, type: 3}
+      propertyPath: ContiniousWalk.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: PlayFootstepSound
+      objectReference: {fileID: 0}
+    - target: {fileID: 664012606894979014, guid: 37e094200e11955439a148eeea4c5b0c, type: 3}
+      propertyPath: ContiniousWalk.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: PlayerAudioController, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 664012606894979014, guid: 37e094200e11955439a148eeea4c5b0c, type: 3}
+      propertyPath: ContiniousWalk.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 2623687017960016368, guid: 37e094200e11955439a148eeea4c5b0c, type: 3}
       propertyPath: m_LocalPosition.x
       value: -6.16
