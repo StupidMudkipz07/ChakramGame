@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Threading;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class ChakramController : MonoBehaviour
@@ -16,20 +17,16 @@ public class ChakramController : MonoBehaviour
     [SerializeField] CollisionEvent PlayerCheck;
     [SerializeField] Rigidbody2D _rb;
     [SerializeField] Transform FollowTarget;
+    [SerializeField] SpriteRenderer renderer;
 
     public bool IsConnectedToTarget = true;
     bool _isCatchable = true;
     bool _startSlowdown;
-
     Coroutine _slowdownCoroutine;
-
-    void Start()
-    {
-
-    }
 
     public void Throw(Vector2 throwDirection)
     {
+        renderer.gameObject.SetActive(true);
         _rb.simulated = true;
         _rb.linearVelocity = Vector2.zero;
         _rb.gravityScale = 0;
@@ -72,6 +69,7 @@ public class ChakramController : MonoBehaviour
     void FollowPlayer()
     {                                                                                 // behåll z index                                                                                           
         transform.position = new(FollowTarget.position.x, FollowTarget.position.y, transform.position.z);
+        renderer.gameObject.SetActive(false);
     }
 
     void FixedUpdate()

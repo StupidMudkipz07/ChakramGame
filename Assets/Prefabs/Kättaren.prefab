@@ -1797,6 +1797,7 @@ GameObject:
   - component: {fileID: 3054662837720723618}
   - component: {fileID: 664012606894979014}
   - component: {fileID: 7096736373984710407}
+  - component: {fileID: 1679102094771711574}
   m_Layer: 6
   m_Name: "K\xE4ttaren"
   m_TagString: Player
@@ -1887,6 +1888,7 @@ MonoBehaviour:
   stunTime: 0.4
   ChakramThrowSpeed: 800
   _rb: {fileID: 3054662837720723618}
+  respawn: {fileID: 0}
   _groundCheck: {fileID: 832097366914779550}
   _roofCheck: {fileID: 3832499790270728436}
   _leftWallCheck: {fileID: 4559209473634694514}
@@ -1906,7 +1908,6 @@ MonoBehaviour:
     DashPressed: 0
   _isDashing: 0
   _isStunned: 0
-  respawn: {fileID: 0}
   velocity: {x: 0, y: 0}
   OnJump:
     m_PersistentCalls:
@@ -2024,3 +2025,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::InputHandler
   leftStickDeadZone: 0.5
   rightStickDeadZone: 0.2
+--- !u!114 &1679102094771711574
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6986609618292182322}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c15c0104cb6ea144b93a52637dc3f3b4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TimeManager

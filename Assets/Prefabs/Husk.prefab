@@ -504,9 +504,8 @@ MonoBehaviour:
   gravity: 10
   acceleration: 30
   cameraActivateDistance: -3
+  HitStop: 0.1
   healthManager: {fileID: 7322955478483973932}
-  _camera: {fileID: 0}
-  slop: {fileID: 0}
   Target: {fileID: 0}
   _rb: {fileID: 3870184448762038558}
   _groundCheck: {fileID: 2541287205025385643}

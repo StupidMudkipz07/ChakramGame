@@ -9,6 +9,8 @@ public class HuskController : MonoBehaviour
     [SerializeField] float gravity = 10;
     [SerializeField] float acceleration = 2;
     [SerializeField] float cameraActivateDistance = 1;
+    [SerializeField] float HitStop = 0.07f;
+    [SerializeField] float Health = 1;
 
     [Header("References")]
     [SerializeField] HealthManager healthManager;
@@ -22,13 +24,16 @@ public class HuskController : MonoBehaviour
     float _direction = 1;
     bool activated;
 
+    void Awake()
+    {
+        healthManager.maxHealth = Health;
+    }
+    
     void Start()
-    {   
-        
+    {
         healthManager.OnDead.AddListener(Kill);
-        //healthManager.
+        healthManager.OnTakeDamage.AddListener(OnTakeDamage);
         _wallCollider.OnTouching.AddListener(OnTouchWall);
-
         _camera = Camera.main;
     }
 
@@ -69,9 +74,15 @@ public class HuskController : MonoBehaviour
         velocity.y -= gravity * Time.fixedDeltaTime;
     }
 
-   void Kill()
+    void Kill()
     {
+        TimeManager.StartHitStop(HitStop);
         Destroy(gameObject);
+    }
+
+    void OnTakeDamage()
+    {
+        TimeManager.StartHitStop(HitStop);
     }
 
     void StateCheck()

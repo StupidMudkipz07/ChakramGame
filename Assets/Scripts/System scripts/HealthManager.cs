@@ -13,7 +13,7 @@ public class HealthManager : MonoBehaviour, IDamageable
    public UnityEvent OnTakeDamage;
    public UnityEvent OnDead;
 
-   void Awake()
+   void Start()
    {
       currentHealth = maxHealth;
    }

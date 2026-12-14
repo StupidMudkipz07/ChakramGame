@@ -1,49 +1,61 @@
-using System.Collections;
 using UnityEngine;
-using UnityEngine.Serialization;
+using UnityEngine.InputSystem;
 
 public class RangeEnemy : MonoBehaviour
 {
     //strelzie
-    [Header("Movement")][SerializeField] float moveSpeed = 10;
+    [Header("Movement")]
+    [SerializeField] float moveSpeed = 10;
     [SerializeField] float gravity = 20;
     [SerializeField] float acceleration = 2;
     [SerializeField] float cameraActivateDistance = 1;
 
-    [Header("Movement")] 
-    [SerializeField]  float ShootCooldown;
-    [SerializeField]  float shotSpeed;
-    [SerializeField]  float shotCooldown;
-    
+    [Header("Shoot")]
+    [SerializeField] float ShootCooldown;
+    [SerializeField] float shotSpeed;
+    [SerializeField] float shotCooldown;
+    [SerializeField] float shotSpawnDistance;
+
     [Header("References")]
     [SerializeField] HealthManager healthManager;
-
+    [SerializeField] GameObject BulletObject;
     [SerializeField] Transform Target;
     [SerializeField] Rigidbody2D _rb;
     [SerializeField] CollisionChecker _groundCheck;
     [SerializeField] CollisionEvent _wallCollider;
+    [SerializeField] Animator animator;
 
     Camera _camera;
     public Vector2 velocity;
     float _direction = 1;
     bool activated;
+    [SerializeField] Vector2 _aimDirection;
 
     void Start()
-    {   
-        
+    {
         healthManager.OnDead.AddListener(Kill);
         //healthManager.
         _wallCollider.OnTouching.AddListener(OnTouchWall);
 
         _camera = Camera.main;
     }
+    void Update()
+    {
+        if (Keyboard.current.tKey.wasPressedThisFrame)
+        {
+            SpawnBullet();
+        }
+    }
 
     void FixedUpdate()
     {
+
+
         if (activated)
         {
             StateCheck();
             ChangeVelocity();
+            _aimDirection = ((Vector2)Target.position - (Vector2)transform.position).normalized;
         }
         else
         {
@@ -57,19 +69,19 @@ public class RangeEnemy : MonoBehaviour
         ChangeVelocity();
     }
 
-    IEnumerator WaitThenShoot()
+    public void SpawnBullet()
     {
-        yield return new WaitForSeconds(shotCooldown);
-        //
-        //Instantiate()
-        
-        yield return new WaitForSeconds(1);
+        var Bullet = Instantiate(
+             original: BulletObject,
+             position: transform.position + new Vector3(_aimDirection.x, _aimDirection.y, 0) * shotSpawnDistance,
+             rotation: Quaternion.Euler(_aimDirection.x, _aimDirection.y, 0)
+          );
+        BulletController slop = Bullet.GetComponent<BulletController>();
+        slop.Speed = shotSpeed;
     }
 
     void Grounded()
     {
-       
-
         velocity.y = 0;
     }
 
@@ -79,7 +91,7 @@ public class RangeEnemy : MonoBehaviour
         velocity.y -= gravity * Time.fixedDeltaTime;
     }
 
-   void Kill()
+    void Kill()
     {
         Destroy(gameObject);
     }

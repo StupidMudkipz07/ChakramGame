@@ -48,9 +48,9 @@ public class PlayerController : MonoBehaviour
 
     [Header("Chakram")] [SerializeField] float ChakramThrowSpeed;
 
-    [Header("References")] [SerializeField]
-    Rigidbody2D _rb;
-
+    [Header("References")]
+    [SerializeField]Rigidbody2D _rb;
+    [SerializeField] Transform respawn;
     [SerializeField] CollisionEvent _groundCheck;
     [SerializeField] CollisionEvent _roofCheck;
     [SerializeField] CollisionEvent _leftWallCheck;
@@ -59,9 +59,8 @@ public class PlayerController : MonoBehaviour
     [SerializeField] InputHandler _inputHandler;
     [SerializeField] ChakramController chakram;
 
-    [Header("Debug stats")] [SerializeField]
-    bool _availableDash = false;
-
+    [Header("Debug stats")] 
+    [SerializeField] bool _availableDash = false;
     [SerializeField] Vector2 _facingDirection;
     float _jumpBufferTime;
     float _hangTimer;
@@ -73,8 +72,6 @@ public class PlayerController : MonoBehaviour
     bool _isWallSliding;
     float _coyoteTimer;
     [SerializeField] bool _isStunned = false;
-
-    [SerializeField] Transform respawn;
 
     //velocity
     public Vector2 velocity;
@@ -160,6 +157,11 @@ public class PlayerController : MonoBehaviour
         _healthManager.OnDead.AddListener(Kill);
 
         _healthManager.currentHealth = health;
+
+        if(respawn != null)
+        {
+            respawn = transform;
+        }
     }
 
     #endregion
@@ -329,6 +331,7 @@ public class PlayerController : MonoBehaviour
 
     void OnGroundTouch()
     {
+        //okkkkkk köttig
         _hasJumped = false;
         OnTouchingGround.Invoke();
     }
