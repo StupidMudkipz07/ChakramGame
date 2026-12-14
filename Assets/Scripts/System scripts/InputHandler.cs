@@ -17,6 +17,8 @@ public struct PlayerInput
     public bool Throw;
 
     public bool DashPressed;
+
+    public bool InventoryButtonPressed;
 }
 
 public class InputHandler : MonoBehaviour
@@ -51,8 +53,10 @@ public class InputHandler : MonoBehaviour
 
             Throw = input.Throw.WasPressedThisFrame(),
             DashPressed = input.Dash.WasPressedThisFrame(),
-            AimDirection = input.AimDirection.ReadValue<Vector2>()
+            AimDirection = input.AimDirection.ReadValue<Vector2>(),
+            InventoryButtonPressed = input.Inventory.WasPressedThisFrame()
         };
+
 
         if (playerInput.Move.sqrMagnitude < leftStickDeadZone)
         {
