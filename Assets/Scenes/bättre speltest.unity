@@ -250364,6 +250364,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 831ccf894fd9bbb4f88772b67979591c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+--- !u!82 &1436779106 stripped
+AudioSource:
+  m_CorrespondingSourceObject: {fileID: 7962933228130486652, guid: 37e094200e11955439a148eeea4c5b0c, type: 3}
+  m_PrefabInstance: {fileID: 4962859144041123986}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1441449107
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -251265,7 +251270,7 @@ AudioSource:
   m_GameObject: {fileID: 1593937993}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: -6215061448046545539, guid: bba27360444cc634189409b9ebb063ad, type: 2}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: af4366a200781c84aab28cfdb37e9ac4, type: 3}
   m_PlayOnAwake: 1
@@ -254336,19 +254341,63 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 698595606}
     - target: {fileID: 664012606894979014, guid: 37e094200e11955439a148eeea4c5b0c, type: 3}
+      propertyPath: OnWallJump.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 664012606894979014, guid: 37e094200e11955439a148eeea4c5b0c, type: 3}
       propertyPath: ContiniousWalk.m_PersistentCalls.m_Calls.Array.size
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 664012606894979014, guid: 37e094200e11955439a148eeea4c5b0c, type: 3}
+      propertyPath: OnGrabbingWall.m_PersistentCalls.m_Calls.Array.size
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 664012606894979014, guid: 37e094200e11955439a148eeea4c5b0c, type: 3}
+      propertyPath: ContiniousWallSlide.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 664012606894979014, guid: 37e094200e11955439a148eeea4c5b0c, type: 3}
+      propertyPath: OnWallJump.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 664012606894979014, guid: 37e094200e11955439a148eeea4c5b0c, type: 3}
+      propertyPath: OnWallJump.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1436779102}
+    - target: {fileID: 664012606894979014, guid: 37e094200e11955439a148eeea4c5b0c, type: 3}
       propertyPath: ContiniousWalk.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 664012606894979014, guid: 37e094200e11955439a148eeea4c5b0c, type: 3}
+      propertyPath: OnGrabbingWall.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 664012606894979014, guid: 37e094200e11955439a148eeea4c5b0c, type: 3}
+      propertyPath: OnWallJump.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 664012606894979014, guid: 37e094200e11955439a148eeea4c5b0c, type: 3}
       propertyPath: ContiniousWalk.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 1436779102}
     - target: {fileID: 664012606894979014, guid: 37e094200e11955439a148eeea4c5b0c, type: 3}
+      propertyPath: OnGrabbingWall.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1436779102}
+    - target: {fileID: 664012606894979014, guid: 37e094200e11955439a148eeea4c5b0c, type: 3}
+      propertyPath: OnWallJump.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: PlayJumpSound
+      objectReference: {fileID: 0}
+    - target: {fileID: 664012606894979014, guid: 37e094200e11955439a148eeea4c5b0c, type: 3}
       propertyPath: ContiniousWalk.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 664012606894979014, guid: 37e094200e11955439a148eeea4c5b0c, type: 3}
+      propertyPath: ContiniousWallSlide.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 664012606894979014, guid: 37e094200e11955439a148eeea4c5b0c, type: 3}
+      propertyPath: OnGrabbingWall.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 664012606894979014, guid: 37e094200e11955439a148eeea4c5b0c, type: 3}
@@ -254356,11 +254405,51 @@ PrefabInstance:
       value: PlayFootstepSound
       objectReference: {fileID: 0}
     - target: {fileID: 664012606894979014, guid: 37e094200e11955439a148eeea4c5b0c, type: 3}
+      propertyPath: OnGrabbingWall.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: PlayWallSlideSound
+      objectReference: {fileID: 0}
+    - target: {fileID: 664012606894979014, guid: 37e094200e11955439a148eeea4c5b0c, type: 3}
+      propertyPath: ContiniousWallSlide.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1436779102}
+    - target: {fileID: 664012606894979014, guid: 37e094200e11955439a148eeea4c5b0c, type: 3}
+      propertyPath: ContiniousWallSlide.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 664012606894979014, guid: 37e094200e11955439a148eeea4c5b0c, type: 3}
+      propertyPath: ContiniousWallSlide.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: PlayWallSlideSound
+      objectReference: {fileID: 0}
+    - target: {fileID: 664012606894979014, guid: 37e094200e11955439a148eeea4c5b0c, type: 3}
+      propertyPath: OnWallJump.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: PlayerAudioController, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 664012606894979014, guid: 37e094200e11955439a148eeea4c5b0c, type: 3}
       propertyPath: ContiniousWalk.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
       value: PlayerAudioController, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 664012606894979014, guid: 37e094200e11955439a148eeea4c5b0c, type: 3}
+      propertyPath: OnGrabbingWall.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: PlayerAudioController, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 664012606894979014, guid: 37e094200e11955439a148eeea4c5b0c, type: 3}
+      propertyPath: ContiniousWallSlide.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: PlayerAudioController, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 664012606894979014, guid: 37e094200e11955439a148eeea4c5b0c, type: 3}
+      propertyPath: OnWallJump.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 664012606894979014, guid: 37e094200e11955439a148eeea4c5b0c, type: 3}
       propertyPath: ContiniousWalk.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 664012606894979014, guid: 37e094200e11955439a148eeea4c5b0c, type: 3}
+      propertyPath: OnGrabbingWall.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 664012606894979014, guid: 37e094200e11955439a148eeea4c5b0c, type: 3}
+      propertyPath: ContiniousWallSlide.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
       value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 2623687017960016368, guid: 37e094200e11955439a148eeea4c5b0c, type: 3}
@@ -254403,10 +254492,26 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3473083968435878976, guid: 37e094200e11955439a148eeea4c5b0c, type: 3}
+      propertyPath: m_Resource
+      value: 
+      objectReference: {fileID: 8300000, guid: b62dfef36431d46489cccd4960290018, type: 3}
+    - target: {fileID: 5467704938415811421, guid: 37e094200e11955439a148eeea4c5b0c, type: 3}
+      propertyPath: m_Resource
+      value: 
+      objectReference: {fileID: 8300000, guid: 94f32612639b7c04e8c36e5b3df07bf8, type: 3}
     - target: {fileID: 6986609618292182322, guid: 37e094200e11955439a148eeea4c5b0c, type: 3}
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
+    - target: {fileID: 7962933228130486652, guid: 37e094200e11955439a148eeea4c5b0c, type: 3}
+      propertyPath: m_Resource
+      value: 
+      objectReference: {fileID: 6418180475301049370, guid: 94cf694d8e0d3214689935c0dfae47c0, type: 2}
+    - target: {fileID: 8860204240586799947, guid: 37e094200e11955439a148eeea4c5b0c, type: 3}
+      propertyPath: WallJumpAudioSource
+      value: 
+      objectReference: {fileID: 1436779106}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
