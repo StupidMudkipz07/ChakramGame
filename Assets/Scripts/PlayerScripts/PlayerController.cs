@@ -1,6 +1,5 @@
 using System;
 using System.Collections;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -17,13 +16,15 @@ public class PlayerController : MonoBehaviour
 {
     #region stats
 
-    [Header("Move")] [SerializeField] float health = 5;
+    [Header("Move")]
+    [SerializeField] float health = 5;
     [SerializeField] float groundedMoveSpeed = 10;
     [SerializeField] float groundedAcceleration = 400;
     [SerializeField] float aerialMoveSpeed = 9;
     [SerializeField] float aerialAcceleration = 180;
 
-    [Header("Jump")] [SerializeField] float gravity = 50;
+    [Header("Jump")]
+    [SerializeField] float gravity = 50;
     [SerializeField] float jumpForce = 16;
     [SerializeField] float minimalJumpForce = 6;
     [SerializeField] float jumpBufferInSeconds = 0.19f;
@@ -33,23 +34,28 @@ public class PlayerController : MonoBehaviour
     [SerializeField] float coyoteTime = 0.1f;
     [SerializeField] float terminalVelocity = 27f;
 
-    [Header("Dash")] [SerializeField] float dashSpeed = 27;
+    [Header("Dash")]
+    [SerializeField] float dashSpeed = 27;
     [SerializeField] float dashDuration = 0.2f;
     [SerializeField] float dashCooldown = 0.1f;
 
-    [Header("Wall")] [SerializeField] float wallSlideSpeed = 20;
+    [Header("Wall")]
+    [SerializeField] float wallSlideSpeed = 20;
     [SerializeField] float wallJumpHeight = 20;
     [SerializeField] float wallJumpSpeed = 50;
     [SerializeField] float wallGrabSpeedDecreaseMultiplier = 1;
 
 
-    [Header("stun")] [SerializeField] Vector2 stunVelocity;
+    [Header("stun")]
+    [SerializeField] Vector2 stunVelocity;
     [SerializeField] float stunTime;
+    [SerializeField] float HitStop = 0.2f;
 
-    [Header("Chakram")] [SerializeField] float ChakramThrowSpeed;
+    [Header("Chakram")]
+    [SerializeField] float ChakramThrowSpeed;
 
     [Header("References")]
-    [SerializeField]Rigidbody2D _rb;
+    [SerializeField] Rigidbody2D _rb;
     [SerializeField] Transform respawn;
     [SerializeField] CollisionEvent _groundCheck;
     [SerializeField] CollisionEvent _roofCheck;
@@ -59,34 +65,22 @@ public class PlayerController : MonoBehaviour
     [SerializeField] InputHandler _inputHandler;
     [SerializeField] ChakramController chakram;
 
-    [Header("Debug stats")] 
-    [SerializeField] bool _availableDash = false;
+    [Header("Debug stats")]
     [SerializeField] Vector2 _facingDirection;
+    [SerializeField] PlayerInput _input;
     float _jumpBufferTime;
     float _hangTimer;
     bool _hasJumped;
     Vector2 _dashDirection;
     float _dashCooldown;
-    [SerializeField] PlayerInput _input;
-    [SerializeField] bool _isDashing;
+    bool _availableDash = false;
+    bool _isDashing;
     bool _isWallSliding;
     float _coyoteTimer;
-    [SerializeField] bool _isStunned = false;
+    bool _isStunned = false;
 
     //velocity
     public Vector2 velocity;
-
-    public void Kill()
-    {
-        transform.position = respawn.position;
-        _healthManager.currentHealth = health;
-    }
-
-    public void StunPlayer()
-    {
-        //Debug.Log("Hej jag träffade spelaremn");
-        StartCoroutine(DuringStun(stunTime));
-    }
 
     public PlayerState State
     {
@@ -143,6 +137,20 @@ public class PlayerController : MonoBehaviour
     public UnityEvent ContiniousFalling;
     public UnityEvent ContiniousWallSlide;
 
+    public void Kill()
+    {
+        transform.position = respawn.position;
+        _healthManager.currentHealth = health;
+    }
+
+    public void StunPlayer()
+    {
+        TimeManager.StartHitStop(HitStop);
+        //Debug.Log("Hej jag träffade spelaremn");
+        StartCoroutine(DuringStun(stunTime));
+    }
+
+
     void Start()
     {
         _leftWallCheck.OnTouching.AddListener(OnTouchingWall);
@@ -158,7 +166,7 @@ public class PlayerController : MonoBehaviour
 
         _healthManager.currentHealth = health;
 
-        if(respawn != null)
+        if (respawn != null)
         {
             respawn = transform;
         }
@@ -210,7 +218,7 @@ public class PlayerController : MonoBehaviour
     {
         if (_input.Throw && chakram.IsConnectedToTarget && !_isDashing)
         {
-            Vector2 direction = _input.Move.sqrMagnitude > 0.01f ? direction = _input.Move : FacingDirection;
+            Vector2 direction = _input.Move.sqrMagnitude > 0.01f ? _input.Move : FacingDirection;
             //Ska chakram kastet vara baserat på spelarens speed? 
             chakram.Throw(direction.normalized * ChakramThrowSpeed);
             OnThrow.Invoke();
@@ -224,8 +232,12 @@ public class PlayerController : MonoBehaviour
     void MoveHorizontally(float moveSpeed, float acceleration)
     {
         float direction;
-        if (_input.Move.x > 0) direction = 1;
-        else if (_input.Move.x < 0) direction = -1;
+
+        float angle = Mathf.Atan2(_input.Move.y, _input.Move.x) * Mathf.Rad2Deg;
+
+        if (_input.Move.sqrMagnitude < 0.01f) direction = 0;
+        else if (angle <= 70 && angle >= -70) direction = 1;
+        else if (angle >= 110 || angle <= -110) direction = -1;
         else direction = 0;
 
         velocity.x = Mathf.MoveTowards(velocity.x, direction * moveSpeed, acceleration * Time.fixedDeltaTime);
@@ -233,7 +245,6 @@ public class PlayerController : MonoBehaviour
 
     void Grounded()
     {
-        //make into 
         MoveHorizontally(groundedMoveSpeed, groundedAcceleration);
 
         velocity.y = 0;
@@ -245,14 +256,16 @@ public class PlayerController : MonoBehaviour
             ContiniousWalk.Invoke();
             _facingDirection = velocity.normalized;
         }
-        else if (_input.Move.y > 0)
+
+
+        /*else if (_input.Move.y > 0)
         {
             ContiniousLookUp.Invoke();
         }
         else if (_input.Move.y < 0)
         {
             ContiniousCrouch.Invoke();
-        }
+        }*/
         else
         {
             ContiniousIdle.Invoke();

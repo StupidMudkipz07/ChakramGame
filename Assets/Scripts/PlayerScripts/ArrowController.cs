@@ -17,7 +17,7 @@ public class ArrowController : MonoBehaviour
 
     void LateUpdate()
     {
-        Vector2 direction = _input.Move.sqrMagnitude > 0.01f ? direction = _input.Move : player.FacingDirection;
+        Vector2 direction = _input.Move.sqrMagnitude > 0.01f ?  _input.Move : player.FacingDirection;
         
         direction.Normalize();
         // vector2 to degrees                                                      matte sloppet

@@ -202,6 +202,7 @@ MonoBehaviour:
   PlayerCheck: {fileID: 7474218206024809910}
   _rb: {fileID: 2247974151013339144}
   FollowTarget: {fileID: 0}
+  renderer: {fileID: 5501575311481914086}
   IsConnectedToTarget: 0
 --- !u!114 &7474218206024809910
 MonoBehaviour:

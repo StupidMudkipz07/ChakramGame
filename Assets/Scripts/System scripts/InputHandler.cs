@@ -18,12 +18,16 @@ public struct PlayerInput
 
     public bool DashPressed;
 
+    public bool AimButton;
+
     public bool InventoryButtonPressed;
 }
 
 public class InputHandler : MonoBehaviour
 {
     PlayerActions _inputActions;
+
+    public bool UsingKeyBoard;
 
     [SerializeField] float leftStickDeadZone = 0.6f;
     [SerializeField] float rightStickDeadZone = 0.1f;
@@ -54,7 +58,9 @@ public class InputHandler : MonoBehaviour
             Throw = input.Throw.WasPressedThisFrame(),
             DashPressed = input.Dash.WasPressedThisFrame(),
             AimDirection = input.AimDirection.ReadValue<Vector2>(),
-            InventoryButtonPressed = input.Inventory.WasPressedThisFrame()
+            InventoryButtonPressed = input.Inventory.WasPressedThisFrame(),
+
+            AimButton = input.AimButton.IsPressed(),
         };
 
 
