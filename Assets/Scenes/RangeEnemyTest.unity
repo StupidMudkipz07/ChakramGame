@@ -392,12 +392,16 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7330843576460050028, guid: e7647b05472ff38449e51575c1ec9a78, type: 3}
       propertyPath: Health
-      value: 5
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7330843576460050028, guid: e7647b05472ff38449e51575c1ec9a78, type: 3}
       propertyPath: Target
       value: 
       objectReference: {fileID: 1876781364}
+    - target: {fileID: 7330843576460050028, guid: e7647b05472ff38449e51575c1ec9a78, type: 3}
+      propertyPath: HitStop
+      value: 0.4
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1221,7 +1225,7 @@ MonoBehaviour:
   _offset: {x: 0, y: 1, z: -20}
   _smoothing: 3.19
   AimLengthDifference: 6.7
-  AimSmooting: 2.07
+  AimSmoothing: 0
   _inputHandler: {fileID: 1876781361}
 --- !u!1 &1693281106
 GameObject:
