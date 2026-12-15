@@ -3,22 +3,13 @@ using UnityEngine;
 
 public class ArrowController : MonoBehaviour
 {
-    PlayerInput _input;
-
-    [Header("References")] 
+    [Header("References")]
     [SerializeField] PlayerController player;
-
-    [SerializeField] InputHandler _inputHandler;
-
-    void Update()
-    {
-        _input = _inputHandler.GetPlayerInput();
-    }
 
     void LateUpdate()
     {
-        Vector2 direction = _input.Move.sqrMagnitude > 0.01f ?  _input.Move : player.FacingDirection;
-        
+        Vector2 direction = player.AimingDirection.sqrMagnitude > 0.01f ? player.AimingDirection : player.FacingDirection;
+
         direction.Normalize();
         // vector2 to degrees                                                      matte sloppet
         float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;

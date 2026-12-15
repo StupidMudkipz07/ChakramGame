@@ -658,7 +658,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1202401935949381533
 Transform:
   m_ObjectHideFlags: 0
@@ -805,10 +805,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bcc78a924249a3143b831b188fcac89d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TrajectoryController
-  _inputHandler: {fileID: 7096736373984710407}
+  player: {fileID: 664012606894979014}
   totalLineLength: 40
   maxBounces: 4
-  inputDirection: {x: 5, y: 10.3}
   surfaceBounceLayer:
     serializedVersion: 2
     m_Bits: 8
@@ -1109,7 +1108,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ArrowController
   player: {fileID: 664012606894979014}
-  _inputHandler: {fileID: 7096736373984710407}
 --- !u!1 &1604852403584971316
 GameObject:
   m_ObjectHideFlags: 0
@@ -1287,7 +1285,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ArrowController
   player: {fileID: 664012606894979014}
-  _inputHandler: {fileID: 7096736373984710407}
 --- !u!1 &1924014676489276243
 GameObject:
   m_ObjectHideFlags: 0
@@ -1885,10 +1882,14 @@ MonoBehaviour:
   wallJumpHeight: 16
   wallJumpSpeed: 18
   wallGrabSpeedDecreaseMultiplier: 1
+  ChakramThrowSpeed: 800
+  MaxJuice: 5
+  AimSlowdownTargetTime: 0.1
+  AimSlowdownAmount: 0.5
+  AimSpeedupAmount: 0.3
   stunVelocity: {x: -10, y: 4}
   stunTime: 0.4
   HitStop: 0.2
-  ChakramThrowSpeed: 800
   _rb: {fileID: 3054662837720723618}
   respawn: {fileID: 0}
   _groundCheck: {fileID: 832097366914779550}
@@ -1898,7 +1899,8 @@ MonoBehaviour:
   _healthManager: {fileID: 4404440271555499981}
   _inputHandler: {fileID: 7096736373984710407}
   chakram: {fileID: 0}
-  _availableDash: 0
+  Trajectory: {fileID: 171973042029958310}
+  arrow: {fileID: 1322608246521724295}
   _facingDirection: {x: 0, y: 0}
   _input:
     Move: {x: 0, y: 0}
@@ -1908,10 +1910,11 @@ MonoBehaviour:
     JumpReleased: 0
     Throw: 0
     DashPressed: 0
+    AimButton: 0
     InventoryButtonPressed: 0
-  _isDashing: 0
-  _isStunned: 0
+  Juice: 0
   velocity: {x: 0, y: 0}
+  AimingDirection: {x: 0, y: 0}
   OnJump:
     m_PersistentCalls:
       m_Calls:
@@ -2026,6 +2029,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0370dc1026494b44e9abc55af00d4b3b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InputHandler
+  UsingKeyBoard: 0
   leftStickDeadZone: 0.5
   rightStickDeadZone: 0.2
 --- !u!114 &1679102094771711574

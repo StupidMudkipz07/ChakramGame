@@ -7,13 +7,9 @@ public class TrajectoryController : MonoBehaviour
     const float SurfaceOffset = 0.001f;
 
     LineRenderer lineRenderer;
-    [SerializeField] InputHandler _inputHandler;
-    PlayerInput _input;
-
+    [SerializeField] PlayerController player;
     [SerializeField] float totalLineLength = 1f;
     [SerializeField] int maxBounces = 2;
-
-    [SerializeField] Vector2 inputDirection;
 
     //doesnt work
     [SerializeField] LayerMask surfaceBounceLayer;
@@ -26,19 +22,9 @@ public class TrajectoryController : MonoBehaviour
         lineRenderer.useWorldSpace = true;
     }
 
-    void Start()
+    void LateUpdate()
     {
-        
-    }
-
-    void Update()
-    {
-        _input = _inputHandler.GetPlayerInput();
-    }
-
-    void FixedUpdate()
-    {
-        UpdateLineRenderer(transform.position, _input.AimDirection.normalized);
+        UpdateLineRenderer(transform.position, player.AimingDirection.normalized);
     }
 
     void UpdateLineRenderer(Vector2 start, Vector2 direction)

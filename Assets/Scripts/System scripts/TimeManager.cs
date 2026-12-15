@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Collections;
+using System;
 
 class TimeManager : MonoBehaviour
 {
@@ -22,8 +23,8 @@ class TimeManager : MonoBehaviour
         Time.timeScale = 1;
     }
 
-    public static void Slowdown()
+    public static void LerpTimeScale(float targetSlowdown, float lerpAmount)
     {
-
+        Time.timeScale = Mathf.Lerp(Time.timeScale, targetSlowdown, lerpAmount);
     }
 }

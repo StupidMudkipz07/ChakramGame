@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -45,14 +46,19 @@ public class PlayerController : MonoBehaviour
     [SerializeField] float wallJumpSpeed = 50;
     [SerializeField] float wallGrabSpeedDecreaseMultiplier = 1;
 
+    [Header("Chakram")]
+    [SerializeField] float ChakramThrowSpeed;
+    [SerializeField] float MaxJuice;
+
+    [Header("Aim")]
+    [SerializeField] float AimSlowdownTargetTime = 0.1f;
+    [SerializeField] float AimSlowdownAmount = 0.5f;
+    [SerializeField] float AimSpeedupAmount = 0.3f;
 
     [Header("stun")]
     [SerializeField] Vector2 stunVelocity;
     [SerializeField] float stunTime;
     [SerializeField] float HitStop = 0.2f;
-
-    [Header("Chakram")]
-    [SerializeField] float ChakramThrowSpeed;
 
     [Header("References")]
     [SerializeField] Rigidbody2D _rb;
@@ -64,6 +70,8 @@ public class PlayerController : MonoBehaviour
     [SerializeField] HealthManager _healthManager;
     [SerializeField] InputHandler _inputHandler;
     [SerializeField] ChakramController chakram;
+    [SerializeField] GameObject Trajectory;
+    [SerializeField] GameObject arrow;
 
     [Header("Debug stats")]
     [SerializeField] Vector2 _facingDirection;
@@ -78,9 +86,12 @@ public class PlayerController : MonoBehaviour
     bool _isWallSliding;
     float _coyoteTimer;
     bool _isStunned = false;
+    bool _holdingAimButton = false;
 
+    public float Juice;
     //velocity
     public Vector2 velocity;
+    public Vector2 AimingDirection;
 
     public PlayerState State
     {
@@ -117,7 +128,8 @@ public class PlayerController : MonoBehaviour
         set { Debug.Log("cant change facing direction outside the player class"); }
     }
 
-    [Header("Player Events")] public UnityEvent OnJump;
+    [Header("Player Events")]
+    public UnityEvent OnJump;
     public UnityEvent OnWallJump;
     public UnityEvent OnDash;
     public UnityEvent OnEndDash;
@@ -150,7 +162,6 @@ public class PlayerController : MonoBehaviour
         StartCoroutine(DuringStun(stunTime));
     }
 
-
     void Start()
     {
         _leftWallCheck.OnTouching.AddListener(OnTouchingWall);
@@ -170,6 +181,8 @@ public class PlayerController : MonoBehaviour
         {
             respawn = transform;
         }
+
+        Juice = MaxJuice;
     }
 
     #endregion
@@ -181,6 +194,8 @@ public class PlayerController : MonoBehaviour
 
         _input = _inputHandler.GetPlayerInput();
 
+        _holdingAimButton = _input.AimButton;
+
         if (_input.JumpPressed)
         {
             _jumpBufferTime = jumpBufferInSeconds;
@@ -188,13 +203,15 @@ public class PlayerController : MonoBehaviour
 
         if (!_isStunned)
         {
-            if (_input.DashPressed && _dashCooldown <= 0 && _availableDash)
+            if (_input.DashPressed && _dashCooldown <= 0 && _availableDash && !_holdingAimButton)
             {
                 StartCoroutine(Dash());
                 _availableDash = false;
             }
 
-            CheckThrow();
+            AimCheck();
+
+            CheckAimAndThrow();
         }
     }
 
@@ -206,7 +223,7 @@ public class PlayerController : MonoBehaviour
         //player is actionable
         if (!_isDashing && !_isStunned)
         {
-            StateCheck();
+            ActionableStateCheck();
         }
 
         ChangeVelocity();
@@ -214,13 +231,30 @@ public class PlayerController : MonoBehaviour
 
     #region Throw
 
-    void CheckThrow()
+    void CheckAimAndThrow()
     {
+        if (_holdingAimButton)
+        {
+            AimingDirection = _input.AimDirection + _input.Move;
+        }
+        else if (_input.AimDirection.sqrMagnitude > 0)
+        {
+            AimingDirection = _input.AimDirection;
+        }
+        else if (_input.Move.sqrMagnitude > 0)
+        {
+            AimingDirection = _input.Move;
+        }
+        else
+        {
+            AimingDirection = FacingDirection;
+        }
+
+
         if (_input.Throw && chakram.IsConnectedToTarget && !_isDashing)
         {
-            Vector2 direction = _input.Move.sqrMagnitude > 0.01f ? _input.Move : FacingDirection;
-            //Ska chakram kastet vara baserat på spelarens speed? 
-            chakram.Throw(direction.normalized * ChakramThrowSpeed);
+
+            chakram.Throw(AimingDirection.normalized * ChakramThrowSpeed);
             OnThrow.Invoke();
         }
     }
@@ -240,6 +274,13 @@ public class PlayerController : MonoBehaviour
         else if (angle >= 110 || angle <= -110) direction = -1;
         else direction = 0;
 
+        if (_holdingAimButton)
+        {
+            //Maintains momentum in the air
+            if (!_groundCheck.IsTouching && !_isWallSliding && math.abs(velocity.x) > 0) direction = FacingDirection.x;
+            else direction = 0;
+        }
+
         velocity.x = Mathf.MoveTowards(velocity.x, direction * moveSpeed, acceleration * Time.fixedDeltaTime);
     }
 
@@ -251,12 +292,11 @@ public class PlayerController : MonoBehaviour
         _coyoteTimer = coyoteTime;
         _availableDash = true;
 
-        if (Math.Abs(_input.Move.x) > 0)
+        if (Math.Abs(velocity.x) > 0)
         {
             ContiniousWalk.Invoke();
             _facingDirection = velocity.normalized;
         }
-
 
         /*else if (_input.Move.y > 0)
         {
@@ -407,7 +447,7 @@ public class PlayerController : MonoBehaviour
     {
         //before dash
         if (_input.Move == Vector2.zero) _dashDirection = FacingDirection;
-        else _dashDirection = _input.Move;
+        else _dashDirection = KättarMath.SnapToEightDirections(_input.Move);
 
         velocity = _dashDirection.normalized * dashSpeed;
         _isDashing = true;
@@ -488,7 +528,24 @@ public class PlayerController : MonoBehaviour
         }
     }
 
-    void StateCheck()
+    void AimCheck()
+    {
+        //this function should only be called when the player is actionable
+        if (_holdingAimButton && Juice > 0)
+        {
+            Trajectory.gameObject.SetActive(true);
+            TimeManager.LerpTimeScale(targetSlowdown: AimSlowdownTargetTime, lerpAmount: AimSlowdownAmount);
+            arrow.gameObject.SetActive(false);
+        }
+        else
+        {
+            Trajectory.gameObject.SetActive(false);
+            TimeManager.LerpTimeScale(targetSlowdown: 1, lerpAmount: AimSpeedupAmount);
+            arrow.gameObject.SetActive(true);
+        }
+    }
+
+    void ActionableStateCheck()
     {
         //grounded
         if (_groundCheck.IsTouching)
