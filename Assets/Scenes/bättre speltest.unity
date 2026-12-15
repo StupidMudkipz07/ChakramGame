@@ -249134,6 +249134,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: e7647b05472ff38449e51575c1ec9a78, type: 3}
+--- !u!1 &1052893170 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6891404099137208490, guid: 4866462d3b02d0f4da2db488cb14c52d, type: 3}
+  m_PrefabInstance: {fileID: 1978986741}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1055225404
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -251260,7 +251265,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!82 &1593937994
 AudioSource:
   m_ObjectHideFlags: 0
@@ -252880,7 +252885,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 7430807230372459125, guid: 4866462d3b02d0f4da2db488cb14c52d, type: 3}
   m_PrefabInstance: {fileID: 1978986741}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 1052893170}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 2e07cee64eae1354a94a1875c52a6acf, type: 3}
@@ -252891,12 +252896,124 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 7474218206024809910, guid: 4866462d3b02d0f4da2db488cb14c52d, type: 3}
   m_PrefabInstance: {fileID: 1978986741}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 1052893170}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 72db11190a9f29b4a85ad0a0548066fb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CollisionEvent
+--- !u!82 &1896734487
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1052893170}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 8300000, guid: bd3b7781d1231bf4ebdc99eb93d4d5b6, type: 3}
+  m_PlayOnAwake: 1
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 1
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+--- !u!114 &1896734488
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1052893170}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f5d25ccfc75b80848b5005f02e9d2a51, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AudioDistance
+  audioSource: {fileID: 1896734487}
+  player: {fileID: 763033743}
+  maxDistance: 15
 --- !u!1 &1912538041
 GameObject:
   m_ObjectHideFlags: 0
@@ -253208,7 +253325,13 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6891404099137208490, guid: 4866462d3b02d0f4da2db488cb14c52d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1896734488}
+    - targetCorrespondingSourceObject: {fileID: 6891404099137208490, guid: 4866462d3b02d0f4da2db488cb14c52d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1896734487}
   m_SourcePrefab: {fileID: 100100000, guid: 4866462d3b02d0f4da2db488cb14c52d, type: 3}
 --- !u!1 &1985749739
 GameObject:
