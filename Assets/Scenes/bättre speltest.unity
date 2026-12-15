@@ -251260,7 +251260,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!82 &1593937994
 AudioSource:
   m_ObjectHideFlags: 0
@@ -251887,7 +251887,7 @@ MonoBehaviour:
   _offset: {x: 0, y: 1, z: -20}
   _smoothing: 3.19
   AimLengthDifference: 6.7
-  AimSmooting: 2.07
+  AimSmoothing: 0
   _inputHandler: {fileID: 1699090155}
 --- !u!1001 &1676607873
 PrefabInstance:
