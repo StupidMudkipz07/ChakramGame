@@ -1,2 +1,3 @@
 ---Scripts---
 TypeWriterScript: https://blog.febucci.com/2026/05/how-to-make-a-typewriter-effect-in-unity-with-textmeshpro/
+AudioDistanceScript: https://www.youtube.com/watch?v=NsYyz_jZbbc

@@ -254332,6 +254332,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 85482396265563314, guid: 37e094200e11955439a148eeea4c5b0c, type: 3}
+      propertyPath: OutputAudioMixerGroup
+      value: 
+      objectReference: {fileID: -1667490555875481622, guid: bba27360444cc634189409b9ebb063ad, type: 2}
     - target: {fileID: 664012606894979014, guid: 37e094200e11955439a148eeea4c5b0c, type: 3}
       propertyPath: chakram
       value: 
@@ -254496,10 +254500,18 @@ PrefabInstance:
       propertyPath: m_Resource
       value: 
       objectReference: {fileID: 8300000, guid: b62dfef36431d46489cccd4960290018, type: 3}
+    - target: {fileID: 3473083968435878976, guid: 37e094200e11955439a148eeea4c5b0c, type: 3}
+      propertyPath: OutputAudioMixerGroup
+      value: 
+      objectReference: {fileID: -1667490555875481622, guid: bba27360444cc634189409b9ebb063ad, type: 2}
     - target: {fileID: 5467704938415811421, guid: 37e094200e11955439a148eeea4c5b0c, type: 3}
       propertyPath: m_Resource
       value: 
       objectReference: {fileID: 8300000, guid: 94f32612639b7c04e8c36e5b3df07bf8, type: 3}
+    - target: {fileID: 5467704938415811421, guid: 37e094200e11955439a148eeea4c5b0c, type: 3}
+      propertyPath: OutputAudioMixerGroup
+      value: 
+      objectReference: {fileID: -1667490555875481622, guid: bba27360444cc634189409b9ebb063ad, type: 2}
     - target: {fileID: 6986609618292182322, guid: 37e094200e11955439a148eeea4c5b0c, type: 3}
       propertyPath: m_Name
       value: Player
@@ -254508,6 +254520,14 @@ PrefabInstance:
       propertyPath: m_Resource
       value: 
       objectReference: {fileID: 6418180475301049370, guid: 94cf694d8e0d3214689935c0dfae47c0, type: 2}
+    - target: {fileID: 7962933228130486652, guid: 37e094200e11955439a148eeea4c5b0c, type: 3}
+      propertyPath: OutputAudioMixerGroup
+      value: 
+      objectReference: {fileID: -1667490555875481622, guid: bba27360444cc634189409b9ebb063ad, type: 2}
+    - target: {fileID: 8454542157349898205, guid: 37e094200e11955439a148eeea4c5b0c, type: 3}
+      propertyPath: OutputAudioMixerGroup
+      value: 
+      objectReference: {fileID: -1667490555875481622, guid: bba27360444cc634189409b9ebb063ad, type: 2}
     - target: {fileID: 8860204240586799947, guid: 37e094200e11955439a148eeea4c5b0c, type: 3}
       propertyPath: WallJumpAudioSource
       value: 
