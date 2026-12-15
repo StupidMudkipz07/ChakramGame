@@ -16,13 +16,15 @@ class InventoryManager : MonoBehaviour
         {
             _activeMenu = true;
             BrevMeny.SetActive(true);
-            Time.timeScale = 0;
+            TimeManager.Paused = true;
+
+
         }
         else if (_input.InventoryButtonPressed && _activeMenu)
         {
             _activeMenu = false;
             BrevMeny.SetActive(false);
-            Time.timeScale = 1;
+            TimeManager.Paused = false;
         }
     }
 }
