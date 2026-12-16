@@ -1,6 +1,7 @@
 using UnityEngine;
 using System.Collections;
 using System;
+using UnityEngine.InputSystem.Controls;
 
 class TimeManager : MonoBehaviour
 {
@@ -43,7 +44,15 @@ class TimeManager : MonoBehaviour
     {
         if (!Paused)
         {
-            Time.timeScale = Mathf.Lerp(Time.timeScale, targetSlowdown, lerpAmount);
+            Time.timeScale =LerpTime(Time.timeScale, targetSlowdown, lerpAmount);
         }
+    }
+
+    static float LerpTime(float a, float b, float t)
+    {
+        a = Mathf.Lerp(a, b, t);
+        //a = a - t; 
+        //a = Math.Clamp(a, 0, 1);
+        return a;
     }
 }
