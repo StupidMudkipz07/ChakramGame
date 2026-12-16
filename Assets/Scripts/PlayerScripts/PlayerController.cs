@@ -141,7 +141,8 @@ public class PlayerController : MonoBehaviour
     public UnityEvent OnStun;
     public UnityEvent OnEndStun;
 
-    [Header("Continious Events")] public UnityEvent ContiniousWalk;
+    [Header("Continious Events")] 
+    public UnityEvent ContiniousWalk;
     public UnityEvent ContiniousIdle;
     public UnityEvent ContiniousLookUp;
     public UnityEvent ContiniousCrouch;
@@ -176,11 +177,6 @@ public class PlayerController : MonoBehaviour
         _healthManager.OnDead.AddListener(Kill);
 
         _healthManager.currentHealth = health;
-
-        if (respawn != null)
-        {
-            respawn = transform;
-        }
 
         Juice = MaxJuice;
     }

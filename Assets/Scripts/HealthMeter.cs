@@ -12,7 +12,6 @@ public class HealthMeter : MonoBehaviour
     }
 
 
-
     void Update()
     {
         healthText.text = playerhEalth.currentHealth.ToString();
