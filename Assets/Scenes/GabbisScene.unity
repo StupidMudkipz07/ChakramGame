@@ -361,7 +361,7 @@ Tilemap:
     second:
       serializedVersion: 2
       m_TileIndex: 3
-      m_TileSpriteIndex: 3
+      m_TileSpriteIndex: 7
       m_TileMatrixIndex: 0
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
@@ -661,7 +661,7 @@ Tilemap:
     second:
       serializedVersion: 2
       m_TileIndex: 2
-      m_TileSpriteIndex: 2
+      m_TileSpriteIndex: 3
       m_TileMatrixIndex: 0
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
@@ -957,6 +957,66 @@ Tilemap:
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
       m_AllTileFlags: 1073741825
+  - first: {x: -14, y: -6, z: 0}
+    second:
+      serializedVersion: 2
+      m_TileIndex: 6
+      m_TileSpriteIndex: 6
+      m_TileMatrixIndex: 0
+      m_TileColorIndex: 0
+      m_TileObjectToInstantiateIndex: 65535
+      dummyAlignment: 0
+      m_AllTileFlags: 1073741825
+  - first: {x: -14, y: -5, z: 0}
+    second:
+      serializedVersion: 2
+      m_TileIndex: 6
+      m_TileSpriteIndex: 6
+      m_TileMatrixIndex: 0
+      m_TileColorIndex: 0
+      m_TileObjectToInstantiateIndex: 65535
+      dummyAlignment: 0
+      m_AllTileFlags: 1073741825
+  - first: {x: -14, y: -4, z: 0}
+    second:
+      serializedVersion: 2
+      m_TileIndex: 6
+      m_TileSpriteIndex: 6
+      m_TileMatrixIndex: 0
+      m_TileColorIndex: 0
+      m_TileObjectToInstantiateIndex: 65535
+      dummyAlignment: 0
+      m_AllTileFlags: 1073741825
+  - first: {x: -14, y: -3, z: 0}
+    second:
+      serializedVersion: 2
+      m_TileIndex: 6
+      m_TileSpriteIndex: 6
+      m_TileMatrixIndex: 0
+      m_TileColorIndex: 0
+      m_TileObjectToInstantiateIndex: 65535
+      dummyAlignment: 0
+      m_AllTileFlags: 1073741825
+  - first: {x: -14, y: -2, z: 0}
+    second:
+      serializedVersion: 2
+      m_TileIndex: 8
+      m_TileSpriteIndex: 8
+      m_TileMatrixIndex: 0
+      m_TileColorIndex: 0
+      m_TileObjectToInstantiateIndex: 65535
+      dummyAlignment: 0
+      m_AllTileFlags: 1073741825
+  - first: {x: -14, y: -1, z: 0}
+    second:
+      serializedVersion: 2
+      m_TileIndex: 8
+      m_TileSpriteIndex: 8
+      m_TileMatrixIndex: 0
+      m_TileColorIndex: 0
+      m_TileObjectToInstantiateIndex: 65535
+      dummyAlignment: 0
+      m_AllTileFlags: 1073741825
   m_AnimatedTiles: {}
   m_TileAssetArray:
   - m_RefCount: 28
@@ -971,21 +1031,33 @@ Tilemap:
     m_Data: {fileID: 11400000, guid: 1dba4c92687f1ae4f8fbf0c0b58f8077, type: 2}
   - m_RefCount: 1
     m_Data: {fileID: 11400000, guid: c9628da9607d8d843bf4e336109e9a78, type: 2}
+  - m_RefCount: 4
+    m_Data: {fileID: 11400000, guid: 47bad69c1ceffd0438ca07b61303161d, type: 2}
+  - m_RefCount: 0
+    m_Data: {fileID: 0}
+  - m_RefCount: 2
+    m_Data: {fileID: 11400000, guid: ac84aa30145ee294095eab90a57f1847, type: 2}
   m_TileSpriteArray:
   - m_RefCount: 28
     m_Data: {fileID: 2066864254, guid: ce928ec37d0145b47baf720005be93bd, type: 3}
   - m_RefCount: 28
     m_Data: {fileID: 211124241, guid: ce928ec37d0145b47baf720005be93bd, type: 3}
+  - m_RefCount: 0
+    m_Data: {fileID: 0}
   - m_RefCount: 1
     m_Data: {fileID: -6600581236295973028, guid: ce928ec37d0145b47baf720005be93bd, type: 3}
-  - m_RefCount: 1
-    m_Data: {fileID: 977310492, guid: ce928ec37d0145b47baf720005be93bd, type: 3}
   - m_RefCount: 1
     m_Data: {fileID: 1625809536, guid: ce928ec37d0145b47baf720005be93bd, type: 3}
   - m_RefCount: 1
     m_Data: {fileID: 1394581107, guid: ce928ec37d0145b47baf720005be93bd, type: 3}
+  - m_RefCount: 4
+    m_Data: {fileID: -2066176616, guid: 96434613daafe9642b6d892a4bb1697c, type: 3}
+  - m_RefCount: 1
+    m_Data: {fileID: 977310492, guid: ce928ec37d0145b47baf720005be93bd, type: 3}
+  - m_RefCount: 2
+    m_Data: {fileID: -1963530893, guid: 96434613daafe9642b6d892a4bb1697c, type: 3}
   m_TileMatrixArray:
-  - m_RefCount: 60
+  - m_RefCount: 66
     m_Data:
       e00: 1
       e01: 0
@@ -1004,7 +1076,7 @@ Tilemap:
       e32: 0
       e33: 1
   m_TileColorArray:
-  - m_RefCount: 60
+  - m_RefCount: 66
     m_Data: {r: 1, g: 1, b: 1, a: 1}
   m_TileObjectToInstantiateArray: []
   m_AnimationFrameRate: 1
@@ -1073,6 +1145,14 @@ CompositeCollider2D:
     m_ColliderPaths:
     - - X: 100500000
         Y: -40200000
+      - X: -87100000
+        Y: -40200000
+      - X: -87100000
+        Y: 0
+      - X: -93800000
+        Y: 0
+      - X: -93800000
+        Y: -40200000
       - X: -100500000
         Y: -40200000
       - X: -100500000
@@ -1083,6 +1163,10 @@ CompositeCollider2D:
     m_Paths:
     - - {x: 10.049971, y: -5.36}
       - {x: 10.049971, y: -4.02}
+      - {x: -8.71, y: -4.0199704}
+      - {x: -8.71003, y: 0}
+      - {x: -9.38, y: -0.000029300001}
+      - {x: -9.38003, y: -4.02}
       - {x: -10.05, y: -4.020029}
       - {x: -10.049971, y: -5.36}
   m_VertexDistance: 0.0005
@@ -1269,7 +1353,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0.00014390441, y: -0.0001}
-  m_SizeDelta: {x: -44.9445, y: 3778.7}
+  m_SizeDelta: {x: -44.9445, y: 1914.3118}
   m_Pivot: {x: 0, y: 1}
 --- !u!1 &288517590
 GameObject:
@@ -1612,8 +1696,8 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1089165640}
   m_HandleRect: {fileID: 1089165639}
   m_Direction: 2
-  m_Value: 1
-  m_Size: 0.5194197
+  m_Value: 0
+  m_Size: 1
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
@@ -1690,7 +1774,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0.00014390441, y: -0.0001}
-  m_SizeDelta: {x: -44.9445, y: 3449.0999}
+  m_SizeDelta: {x: -44.9445, y: 1767.5879}
   m_Pivot: {x: 0, y: 1}
 --- !u!1 &463008066
 GameObject:
@@ -1724,7 +1808,7 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1268939424}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0.7217648}
+  m_AnchorMin: {x: 0, y: 0.4570787}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 20, y: 20}
@@ -1850,7 +1934,7 @@ MonoBehaviour:
   m_HandleRect: {fileID: 463008067}
   m_Direction: 2
   m_Value: 1
-  m_Size: 0.27823523
+  m_Size: 0.5429213
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
@@ -2173,8 +2257,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0.00014390441, y: 0}
-  m_SizeDelta: {x: -44.9445, y: 1847.5637}
+  m_AnchoredPosition: {x: 0.00014390441, y: 0.0001}
+  m_SizeDelta: {x: -44.9445, y: 903.6104}
   m_Pivot: {x: 0, y: 1}
 --- !u!1 &689287123
 GameObject:
@@ -2287,7 +2371,7 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1441140572}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0.746034}
+  m_AnchorMin: {x: 0, y: 0.49869132}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 20, y: 20}
@@ -3032,7 +3116,7 @@ MonoBehaviour:
   m_HandleRect: {fileID: 741885823}
   m_Direction: 2
   m_Value: 1
-  m_Size: 0.25396594
+  m_Size: 0.5013087
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
@@ -3260,7 +3344,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0.000061035156, y: -22.64}
+  m_AnchoredPosition: {x: 0.000061035156, y: -22.639893}
   m_SizeDelta: {x: -86.564, y: -45.28}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1033021348
@@ -3291,8 +3375,8 @@ MonoBehaviour:
     deras demoniska upps\xE5t en g\xE5ng f\xF6r alla.\r\n\r\nTack p\xE5 f\xF6rhand
     och m\xE5 Gud bevara oss alla.\r\n\r\n- Domprost Gregorius\r\n"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 22989298f52049e41821e67d28165a4e, type: 2}
+  m_sharedMaterial: {fileID: 8209061895009198697, guid: 22989298f52049e41821e67d28165a4e, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -3316,8 +3400,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 70
-  m_fontSizeBase: 70
+  m_fontSize: 40
+  m_fontSizeBase: 40
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -3401,7 +3485,7 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1437203408}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0.48058027}
+  m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 20, y: 20}
@@ -3617,7 +3701,7 @@ MonoBehaviour:
   m_HandleRect: {fileID: 1640565281}
   m_Direction: 2
   m_Value: 1
-  m_Size: 0.34908527
+  m_Size: 0.691394
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
@@ -3732,10 +3816,10 @@ MonoBehaviour:
     innersta djup f\xF6rneka detta?\r\n\r\nD\xE4rf\xF6r \xE4mnar jag nu ordna s\xE5
     att jag kan resa upp till er sk\xF6rden, f\xF6r att tala vidare om detta och
     tr\xE4ffa er familj. Ta hand om er tills dess och h\xE4lsa er k\xE4ra syster
-    ifr\xE5n mig. Jag n\xE4mner alltid er b\xE5da i mina b\xF6ner.\r\n\r\nEr tillgivne,\r\nGl\xE4sermann\r\n"
+    ifr\xE5n mig. Jag n\xE4mner alltid er b\xE5da i mina b\xF6ner.\r\n\r\nEr tillgivne,\r\nGl\xE4sermann"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 22989298f52049e41821e67d28165a4e, type: 2}
+  m_sharedMaterial: {fileID: 8209061895009198697, guid: 22989298f52049e41821e67d28165a4e, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -3759,8 +3843,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 70
-  m_fontSizeBase: 70
+  m_fontSize: 40
+  m_fontSizeBase: 40
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -4662,7 +4746,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0.00014390441, y: -0.0001}
-  m_SizeDelta: {x: -44.9445, y: 2749.0735}
+  m_SizeDelta: {x: -44.9445, y: 1388.009}
   m_Pivot: {x: 0, y: 1}
 --- !u!1 &1640565280
 GameObject:
@@ -4696,7 +4780,7 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1816429070}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0.6509147}
+  m_AnchorMin: {x: 0, y: 0.30860603}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 20, y: 20}
@@ -4815,8 +4899,8 @@ MonoBehaviour:
     mig Herr Gl\xE4sermann. Fr\xE5n botten av mitt hj\xE4rta, f\xF6rl\xE5t mig.\r\n\r\nEr
     v\xE4n,\r\nAnneliese\r\n"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 22989298f52049e41821e67d28165a4e, type: 2}
+  m_sharedMaterial: {fileID: 8209061895009198697, guid: 22989298f52049e41821e67d28165a4e, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -4840,8 +4924,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 70
-  m_fontSizeBase: 70
+  m_fontSize: 40
+  m_fontSizeBase: 40
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -5548,8 +5632,8 @@ MonoBehaviour:
     \xE4gor och g\xE5 i kloster hos er. Jag hoppas ni \xE4r villiga att ta emot mig.
     \r\n\r\nEr ringa tj\xE4nare,\r\nGl\xE4sermann\r\n\r\n"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 22989298f52049e41821e67d28165a4e, type: 2}
+  m_sharedMaterial: {fileID: 8209061895009198697, guid: 22989298f52049e41821e67d28165a4e, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -5573,8 +5657,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 70
-  m_fontSizeBase: 70
+  m_fontSize: 40
+  m_fontSizeBase: 40
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
