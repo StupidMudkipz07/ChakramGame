@@ -1,39 +1,29 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class PlayerAudioController : MonoBehaviour
 {
-   [SerializeField] AudioSource footStepAudioSource;
-   [SerializeField] AudioSource DashAudioSource;
-   [SerializeField] AudioSource JumpAudioSource;
-   [SerializeField] AudioSource ThrowAudioSource;
-   [SerializeField] AudioSource WallJumpAudioSource;
-   [SerializeField] AudioSource WallSlideAudioSource;
-    void Start()
-    {
-           }
+    [SerializeField] List<AudioClip> sounds;
 
-    public void PlayFootstepSound()
+    AudioSource audioSource;
+
+    void Awake()
     {
-        footStepAudioSource.Play();
+        audioSource = GetComponent<AudioSource>();
     }
-    public void PlayDashSound()
+
+    public void PlaySound(int soundsNumber)
     {
-        DashAudioSource.Play();
+        audioSource.PlayOneShot(sounds[soundsNumber]);
     }
-    public void PlayJumpSound()
+
+    public void PlaySoundWhenReady(int soundsNumber)
     {
-        JumpAudioSource.Play();
-    }
-    public void PlayThrowSound()
-    {
-        ThrowAudioSource.Play();
-    }
-    public void PlayWallJumpSound()
-    {
-        WallJumpAudioSource.Play();
-    }
-    public void PlayWallSlideSound()
-    {
-        WallSlideAudioSource.Play();
+        if (audioSource.isPlaying)
+        {
+            return;
+        }
+
+        audioSource.PlayOneShot(sounds[soundsNumber]);
     }
 }
