@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 8979713837574722783}
   - component: {fileID: 7826384327331986155}
   m_Layer: 0
-  m_Name: Global Volume
+  m_Name: Vignette
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -118,7 +118,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 171973042029958310, guid: 37e094200e11955439a148eeea4c5b0c, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 664012606894979014, guid: 37e094200e11955439a148eeea4c5b0c, type: 3}
       propertyPath: chakram
@@ -272,6 +272,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3777160313303549569, guid: 37e094200e11955439a148eeea4c5b0c, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 1.408
+      objectReference: {fileID: 0}
     - target: {fileID: 4049550630077452755, guid: 37e094200e11955439a148eeea4c5b0c, type: 3}
       propertyPath: m_Positions.Array.data[0].x
       value: -4
@@ -287,6 +291,14 @@ PrefabInstance:
     - target: {fileID: 4049550630077452755, guid: 37e094200e11955439a148eeea4c5b0c, type: 3}
       propertyPath: m_Positions.Array.data[1].y
       value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 4049550630077452755, guid: 37e094200e11955439a148eeea4c5b0c, type: 3}
+      propertyPath: m_Parameters.widthCurve.m_Curve.Array.data[1].time
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4049550630077452755, guid: 37e094200e11955439a148eeea4c5b0c, type: 3}
+      propertyPath: m_Parameters.widthCurve.m_Curve.Array.data[1].value
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6986609618292182322, guid: 37e094200e11955439a148eeea4c5b0c, type: 3}
       propertyPath: m_Name
@@ -374,11 +386,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4252935121900643114, guid: 4866462d3b02d0f4da2db488cb14c52d, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 2.79614
+      value: 0.205
       objectReference: {fileID: 0}
     - target: {fileID: 4252935121900643114, guid: 4866462d3b02d0f4da2db488cb14c52d, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -2.9134803
+      value: -2.804
       objectReference: {fileID: 0}
     - target: {fileID: 4252935121900643114, guid: 4866462d3b02d0f4da2db488cb14c52d, type: 3}
       propertyPath: m_LocalPosition.z

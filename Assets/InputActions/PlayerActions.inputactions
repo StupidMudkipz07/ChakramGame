@@ -161,6 +161,17 @@
                 },
                 {
                     "name": "",
+                    "id": "49b765dc-2b7a-447f-b570-d1973fd02343",
+                    "path": "<Gamepad>/rightShoulder",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Jump",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
                     "id": "8ceb6997-8730-4809-9e0e-d5fdbb42a63b",
                     "path": "<Gamepad>/rightTrigger",
                     "interactions": "",
