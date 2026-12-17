@@ -17,16 +17,16 @@ public class CameraController : MonoBehaviour
 
     void Update()
     {
-        _input = _inputHandler.GetPlayerInput();
+     
     }
 
     //görs i lateUpdate så att alla objekt hinner röra på sig
     void LateUpdate()
     {
-        Vector2 KÖTTIGASTEiNPUTEN = _input.AimDirection; //kanske ta bort normalized
-        //Debug.Log(KÖTTIGASTEiNPUTEN);
-        Vector3 TargetPositionBasedonKöttigInput = new(KÖTTIGASTEiNPUTEN.x * AimLengthDifference, KÖTTIGASTEiNPUTEN.y * AimLengthDifference, 0);
-        Vector3 LerpedKöttigInput = Vector3.Lerp(transform.position, transform.position + TargetPositionBasedonKöttigInput, AimSmoothing * Time.deltaTime);
+        // Vector2 KÖTTIGASTEiNPUTEN = _input.AimDirection; //kanske ta bort normalized
+        // //Debug.Log(KÖTTIGASTEiNPUTEN);
+        // Vector3 TargetPositionBasedonKöttigInput = new(KÖTTIGASTEiNPUTEN.x * AimLengthDifference, KÖTTIGASTEiNPUTEN.y * AimLengthDifference, 0);
+        // Vector3 LerpedKöttigInput = Vector3.Lerp(transform.position, transform.position + TargetPositionBasedonKöttigInput, AimSmoothing * Time.deltaTime);
 
         Vector3 targetPosition = _target.position;
         Vector3 newPosition = Vector3.Lerp(transform.position, targetPosition + _offset, _smoothing * Time.deltaTime);
