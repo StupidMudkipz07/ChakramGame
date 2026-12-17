@@ -49,12 +49,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 831ccf894fd9bbb4f88772b67979591c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  footStepAudioSource: {fileID: 8454542157349898205}
-  DashAudioSource: {fileID: 5467704938415811421}
-  JumpAudioSource: {fileID: 7962933228130486652}
-  ThrowAudioSource: {fileID: 3473083968435878976}
-  WallJumpAudioSource: {fileID: 85482396265563314}
-  WallSlideAudioSource: {fileID: 85482396265563314}
+  sounds: []
 --- !u!82 &8454542157349898205
 AudioSource:
   m_ObjectHideFlags: 0
@@ -1137,8 +1132,8 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: -1}
-  m_LocalScale: {x: 1, y: 1, z: 10}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 1, y: 1, z: 2}
+  m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 8715408701587835377}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
