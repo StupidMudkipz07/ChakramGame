@@ -27,7 +27,8 @@ class TimeManager : MonoBehaviour
 
     public static void StartHitStop(float HitStopTime)
     {
-        if (!Paused) instance.StartCoroutine(HitStop(HitStopTime));
+        //if (!Paused) instance.StartCoroutine(HitStop(HitStopTime));
+        instance.StartCoroutine(HitStop(HitStopTime));
     }
 
     static IEnumerator HitStop(float waitTime)

@@ -4,7 +4,6 @@ using UnityEngine;
 public class PlayerAudioController : MonoBehaviour
 {
     [SerializeField] List<AudioClip> sounds;
-
     AudioSource audioSource;
 
     void Awake()
@@ -23,7 +22,6 @@ public class PlayerAudioController : MonoBehaviour
         {
             return;
         }
-
         audioSource.PlayOneShot(sounds[soundsNumber]);
     }
 }
