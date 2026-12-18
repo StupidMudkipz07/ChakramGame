@@ -9,17 +9,17 @@ public class HuskController : MonoBehaviour
     [SerializeField] float gravity = 10;
     [SerializeField] float acceleration = 2;
     [SerializeField] float cameraActivateDistance = 1;
-    [SerializeField] float Health = 1;
+    [SerializeField] float Health = 10;
 
     [Header("References")]
-    [SerializeField]
-    HealthManager healthManager;
+    [SerializeField] HealthManager healthManager;
 
     [SerializeField] Transform Target;
     [SerializeField] Rigidbody2D _rb;
     [SerializeField] CollisionChecker _groundCheck;
     [SerializeField] CollisionEvent _wallCollider;
     [SerializeField] SpriteRenderer _renderer;
+   
 
     Camera _camera;
     public Vector2 velocity;
@@ -56,6 +56,7 @@ public class HuskController : MonoBehaviour
     {
         _direction *= -1f;
         ChangeVelocity();
+        velocity.x = 0;
     }
 
     void Grounded()
@@ -82,12 +83,13 @@ public class HuskController : MonoBehaviour
 
     void Kill()
     {
-        Destroy(gameObject);
+        gameObject.SetActive(false);
+        //Destroy(gameObject);
     }
 
     void OnTakeDamage()
     {
-    
+
     }
 
     void StateCheck()

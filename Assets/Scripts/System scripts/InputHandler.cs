@@ -20,6 +20,8 @@ public struct PlayerInput
 
     public bool AimButton;
 
+    public bool RecallPressed;
+
     public bool InventoryButtonPressed;
 }
 
@@ -59,6 +61,8 @@ public class InputHandler : MonoBehaviour
             DashPressed = input.Dash.WasPressedThisFrame(),
             AimDirection = input.AimDirection.ReadValue<Vector2>(),
             InventoryButtonPressed = input.Inventory.WasPressedThisFrame(),
+
+            RecallPressed = input.Recall.WasPressedThisFrame(),
 
             AimButton = input.AimButton.IsPressed(),
         };

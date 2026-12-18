@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 2313084145072287100}
   - component: {fileID: 6294481018335806379}
   - component: {fileID: 7698080282721298167}
+  - component: {fileID: 3557106178509887395}
   m_Layer: 6
   m_Name: Bullet
   m_TagString: Untagged
@@ -77,6 +78,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DamageChecker
   damage: 1
   TagToLookFor: Player
+  OnHit:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!114 &2313084145072287100
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -179,10 +183,47 @@ CapsuleCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: -0.08, y: 0}
   m_Size: {x: 1.36, y: 0.69}
   m_Direction: 1
+--- !u!70 &3557106178509887395
+CapsuleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8074619734575457628}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: -0.17943174, y: -0.1}
+  m_Size: {x: 0.34113657, y: 0.44179308}
+  m_Direction: 0

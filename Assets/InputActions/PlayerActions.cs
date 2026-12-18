@@ -154,6 +154,15 @@ public partial class @PlayerActions: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""Recall"",
+                    ""type"": ""Button"",
+                    ""id"": ""a534e4de-6615-4413-b232-b810fa796ca3"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
                 }
             ],
             ""bindings"": [
@@ -365,6 +374,39 @@ public partial class @PlayerActions: IInputActionCollection2, IDisposable
                     ""action"": ""AimButton"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""6b98e365-4fa3-48e0-8a3f-3da78b0e4314"",
+                    ""path"": ""<Gamepad>/buttonNorth"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Recall"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""2a323e46-1129-451b-8ef4-8fdb1003ac3f"",
+                    ""path"": ""<Keyboard>/f"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Recall"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""09671311-3dba-473b-a668-e0b5e8759a5c"",
+                    ""path"": ""<Gamepad>/buttonWest"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Recall"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
                 }
             ]
         }
@@ -380,6 +422,7 @@ public partial class @PlayerActions: IInputActionCollection2, IDisposable
         m_GamePlay_AimDirection = m_GamePlay.FindAction("AimDirection", throwIfNotFound: true);
         m_GamePlay_Inventory = m_GamePlay.FindAction("Inventory", throwIfNotFound: true);
         m_GamePlay_AimButton = m_GamePlay.FindAction("AimButton", throwIfNotFound: true);
+        m_GamePlay_Recall = m_GamePlay.FindAction("Recall", throwIfNotFound: true);
     }
 
     ~@PlayerActions()
@@ -467,6 +510,7 @@ public partial class @PlayerActions: IInputActionCollection2, IDisposable
     private readonly InputAction m_GamePlay_AimDirection;
     private readonly InputAction m_GamePlay_Inventory;
     private readonly InputAction m_GamePlay_AimButton;
+    private readonly InputAction m_GamePlay_Recall;
     /// <summary>
     /// Provides access to input actions defined in input action map "GamePlay".
     /// </summary>
@@ -506,6 +550,10 @@ public partial class @PlayerActions: IInputActionCollection2, IDisposable
         /// Provides access to the underlying input action "GamePlay/AimButton".
         /// </summary>
         public InputAction @AimButton => m_Wrapper.m_GamePlay_AimButton;
+        /// <summary>
+        /// Provides access to the underlying input action "GamePlay/Recall".
+        /// </summary>
+        public InputAction @Recall => m_Wrapper.m_GamePlay_Recall;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
@@ -553,6 +601,9 @@ public partial class @PlayerActions: IInputActionCollection2, IDisposable
             @AimButton.started += instance.OnAimButton;
             @AimButton.performed += instance.OnAimButton;
             @AimButton.canceled += instance.OnAimButton;
+            @Recall.started += instance.OnRecall;
+            @Recall.performed += instance.OnRecall;
+            @Recall.canceled += instance.OnRecall;
         }
 
         /// <summary>
@@ -585,6 +636,9 @@ public partial class @PlayerActions: IInputActionCollection2, IDisposable
             @AimButton.started -= instance.OnAimButton;
             @AimButton.performed -= instance.OnAimButton;
             @AimButton.canceled -= instance.OnAimButton;
+            @Recall.started -= instance.OnRecall;
+            @Recall.performed -= instance.OnRecall;
+            @Recall.canceled -= instance.OnRecall;
         }
 
         /// <summary>
@@ -674,5 +728,12 @@ public partial class @PlayerActions: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnAimButton(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "Recall" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnRecall(InputAction.CallbackContext context);
     }
 }

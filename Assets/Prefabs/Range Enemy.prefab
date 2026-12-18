@@ -485,6 +485,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyChecker
   damage: 1
   TagToLookFor: Player
+  OnHit:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!61 &3155048110642239755
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -707,13 +710,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RangeEnemy
   gravity: 10
-  cameraActivateDistance: -4
+  cameraActivateDistance: -20
   hitStop: 0.15
   bloodEmissision: 0
   shotSpeed: 9000
   shotCooldown: 0
   shotSpawnDistance: 1
-  shootDelay: 3
+  shootDelay: 2
   healthManager: {fileID: 1495229390129389014}
   BulletObject: {fileID: 8074619734575457628, guid: 8eeee4eb88022ef4d956f4fcbd6d1989, type: 3}
   Target: {fileID: 0}

@@ -53,21 +53,23 @@ public class PlayerController : MonoBehaviour
     [SerializeField] float AimSlowdownTargetTime = 0.1f;
     [SerializeField] float AimSlowdownAmount = 0.5f;
     [SerializeField] float AimSpeedupAmount = 0.3f;
-    [SerializeField] float JuiceCostPerSecond = 2f;
+    [SerializeField] float AimJuiceCostPerSecond = 2f;
+    [SerializeField] float JuiceGainedPerSecond = 1f;
 
     [Header("Juice")]
     [SerializeField] float JuicePerKill = 7;
     [SerializeField] public float maxJuice = 100;
-    [SerializeField] float MaxJuice;
+    [SerializeField] float recallCost = 50;
 
     [Header("Stun")]
     [SerializeField] Vector2 stunVelocity;
     [SerializeField] float stunTime;
     [SerializeField] float HitStop = 0.2f;
+    [SerializeField] float invincibilityTime = 0.2f;
 
     [Header("References")]
     [SerializeField] Rigidbody2D _rb;
-    [SerializeField] Transform respawn;
+    [SerializeField] public Transform respawn;
     [SerializeField] CollisionEvent _groundCheck;
     [SerializeField] CollisionEvent _roofCheck;
     [SerializeField] CollisionEvent _leftWallCheck;
@@ -178,7 +180,7 @@ public class PlayerController : MonoBehaviour
         StartCoroutine(DuringStun(stunTime));
     }
 
-    void Start()
+    void Awake()
     {
         _leftWallCheck.OnTouching.AddListener(OnTouchingWall);
         _rightWallCheck.OnTouching.AddListener(OnTouchingWall);
@@ -191,9 +193,10 @@ public class PlayerController : MonoBehaviour
         _healthManager.OnTakeDamage.AddListener(StunPlayer);
         _healthManager.OnDead.AddListener(Kill);
 
+        _healthManager.maxHealth = health;
         _healthManager.currentHealth = health;
 
-        Juice = MaxJuice;
+        Juice = maxJuice;
     }
 
     #endregion
@@ -222,7 +225,7 @@ public class PlayerController : MonoBehaviour
 
             AimCheck();
 
-            CheckAimAndThrow();
+            CheckAimAndThrowRecall();
         }
     }
 
@@ -242,8 +245,9 @@ public class PlayerController : MonoBehaviour
 
     #region Throw
 
-    void CheckAimAndThrow()
+    void CheckAimAndThrowRecall()
     {
+        //aiming
         if (_holdingAimButton)
         {
             AimingDirection = _input.AimDirection + _input.Move;
@@ -261,14 +265,20 @@ public class PlayerController : MonoBehaviour
             AimingDirection = FacingDirection;
         }
 
-
+        //throwing
         if (_input.Throw && chakram.IsConnectedToTarget && !_isDashing)
         {
-
             chakram.Throw(AimingDirection.normalized * ChakramThrowSpeed);
             OnThrow.Invoke();
         }
+        //recall
+        else if (!chakram.IsConnectedToTarget && _input.RecallPressed && Juice >= recallCost)
+        {
+            _juice -= recallCost;
+            chakram.RecallChakram();
+        }
     }
+
 
     #endregion
 
@@ -489,11 +499,17 @@ public class PlayerController : MonoBehaviour
         velocity = stunVelocity * new Vector2(FacingDirection.x, 1f);
         yield return new WaitForSeconds(duration);
 
-        _healthManager.Invincible = false;
-
+        StartCoroutine(InvincibilityTime());
         OnEndStun.Invoke();
         _isStunned = false;
         _availableDash = true;
+    }
+
+    IEnumerator InvincibilityTime()
+    {
+        yield return new WaitForSeconds(invincibilityTime);
+
+        _healthManager.Invincible = false;
     }
 
     Vector2 GetWallDirection()
@@ -547,7 +563,7 @@ public class PlayerController : MonoBehaviour
             Trajectory.gameObject.SetActive(true);
             TimeManager.LerpTimeScale(targetSlowdown: AimSlowdownTargetTime, lerpAmount: AimSlowdownAmount);
             arrow.gameObject.SetActive(false);
-            _juice -= JuiceCostPerSecond * Time.fixedDeltaTime;
+            _juice -= AimJuiceCostPerSecond * Time.fixedDeltaTime;
             ContiniousSlowdown.Invoke();
         }
         else
@@ -566,6 +582,7 @@ public class PlayerController : MonoBehaviour
             Trajectory.gameObject.SetActive(false);
             TimeManager.LerpTimeScale(targetSlowdown: 1, lerpAmount: AimSpeedupAmount);
             arrow.gameObject.SetActive(true);
+            if (_juice < 100) _juice += JuiceGainedPerSecond * Time.fixedDeltaTime;
         }
     }
 

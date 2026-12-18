@@ -2357,7 +2357,7 @@ ParticleSystem:
     multiplierCurve:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 5.42
+      scalar: 0.87
       minScalar: 1
       maxCurve:
         serializedVersion: 2

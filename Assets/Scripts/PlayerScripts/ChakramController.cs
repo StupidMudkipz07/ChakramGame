@@ -14,6 +14,7 @@ public class ChakramController : MonoBehaviour
     [SerializeField] float setGravity = 1;
     [SerializeField] float HitStop = 0.14f;
     [SerializeField] int bloodEmitted = 8;
+    [SerializeField] int juiceEmitted = 8;
 
     [Header("References")]
     [SerializeField] CollisionEvent PlayerCheck;
@@ -23,6 +24,7 @@ public class ChakramController : MonoBehaviour
     [SerializeField] DamageChecker dc;
     [SerializeField] PlayerController p;
     [SerializeField] ParticleSystem hitParticles;
+    [SerializeField] ParticleSystem juiceParticles;
 
     public bool IsConnectedToTarget = true;
     bool _isCatchable = true;
@@ -90,7 +92,16 @@ public class ChakramController : MonoBehaviour
         hitParticles.transform.position = transform.position;
         //hitParticles.Play();
         hitParticles.Emit(bloodEmitted);
+    }
 
+    public void RecallChakram()
+    {
+        juiceParticles.transform.position = p.transform.position;
+        //hitParticles.Play();
+        juiceParticles.Emit(juiceEmitted);
+        //juiceParticles.Play();
+
+        IsConnectedToTarget = true;
     }
 
     void FixedUpdate()
