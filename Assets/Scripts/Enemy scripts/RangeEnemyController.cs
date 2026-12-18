@@ -1,8 +1,6 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
 using System.Collections;
-using UnityEditor.Experimental.GraphView;
-using System;
+
 
 public class RangeEnemyController : MonoBehaviour
 {
