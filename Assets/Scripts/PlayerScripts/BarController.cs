@@ -11,7 +11,6 @@ public class Barcontroller : MonoBehaviour
         SetMax((int)Mathf.Round(playerhEalth.maxHealth));
     }
 
-
     void Update()
     {
         SetValue((int)Mathf.Round(playerhEalth.currentHealth));

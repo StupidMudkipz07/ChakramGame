@@ -250374,11 +250374,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 831ccf894fd9bbb4f88772b67979591c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
---- !u!82 &1436779106 stripped
-AudioSource:
-  m_CorrespondingSourceObject: {fileID: 7962933228130486652, guid: 37e094200e11955439a148eeea4c5b0c, type: 3}
-  m_PrefabInstance: {fileID: 4962859144041123986}
-  m_PrefabAsset: {fileID: 0}
 --- !u!82 &1436779112
 AudioSource:
   m_ObjectHideFlags: 0
@@ -254871,33 +254866,9 @@ PrefabInstance:
       value: 
       objectReference: {fileID: -1667490555875481622, guid: bba27360444cc634189409b9ebb063ad, type: 2}
     - target: {fileID: 8860204240586799947, guid: 37e094200e11955439a148eeea4c5b0c, type: 3}
-      propertyPath: sounds.Array.size
-      value: 5
-      objectReference: {fileID: 0}
-    - target: {fileID: 8860204240586799947, guid: 37e094200e11955439a148eeea4c5b0c, type: 3}
       propertyPath: WallJumpAudioSource
       value: 
-      objectReference: {fileID: 1436779106}
-    - target: {fileID: 8860204240586799947, guid: 37e094200e11955439a148eeea4c5b0c, type: 3}
-      propertyPath: 'sounds.Array.data[0]'
-      value: 
-      objectReference: {fileID: 8300000, guid: 943c8b6c2da7635478f42bc7d595161e, type: 3}
-    - target: {fileID: 8860204240586799947, guid: 37e094200e11955439a148eeea4c5b0c, type: 3}
-      propertyPath: 'sounds.Array.data[1]'
-      value: 
-      objectReference: {fileID: 8300000, guid: 94f32612639b7c04e8c36e5b3df07bf8, type: 3}
-    - target: {fileID: 8860204240586799947, guid: 37e094200e11955439a148eeea4c5b0c, type: 3}
-      propertyPath: 'sounds.Array.data[2]'
-      value: 
-      objectReference: {fileID: 8300000, guid: 6a315174ccedc8c41a3e48495eb45d47, type: 3}
-    - target: {fileID: 8860204240586799947, guid: 37e094200e11955439a148eeea4c5b0c, type: 3}
-      propertyPath: 'sounds.Array.data[3]'
-      value: 
-      objectReference: {fileID: 8300000, guid: e8b63216f1aa929469a0135527e1a36a, type: 3}
-    - target: {fileID: 8860204240586799947, guid: 37e094200e11955439a148eeea4c5b0c, type: 3}
-      propertyPath: 'sounds.Array.data[4]'
-      value: 
-      objectReference: {fileID: 8300000, guid: 25da8e40036449f4b8941e7a71156075, type: 3}
+      objectReference: {fileID: 0}
     - target: {fileID: 8860204240586799947, guid: 37e094200e11955439a148eeea4c5b0c, type: 3}
       propertyPath: 'sounds.Array.data[5]'
       value: 

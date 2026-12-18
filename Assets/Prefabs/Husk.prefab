@@ -504,7 +504,7 @@ MonoBehaviour:
   gravity: 15
   acceleration: 6
   cameraActivateDistance: -6
-  HitStop: 1
+  HitStop: 0.15
   Health: 1
   healthManager: {fileID: 7322955478483973932}
   Target: {fileID: 0}

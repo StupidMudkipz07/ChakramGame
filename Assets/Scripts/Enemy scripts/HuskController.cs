@@ -4,14 +4,15 @@ using UnityEngine.Serialization;
 
 public class HuskController : MonoBehaviour
 {
-    [Header("Stats")] [SerializeField] float moveSpeed = 10;
+    [Header("Stats")]
+    [SerializeField] float moveSpeed = 10;
     [SerializeField] float gravity = 10;
     [SerializeField] float acceleration = 2;
     [SerializeField] float cameraActivateDistance = 1;
-    [SerializeField] float HitStop = 0.07f;
     [SerializeField] float Health = 1;
 
-    [Header("References")] [SerializeField]
+    [Header("References")]
+    [SerializeField]
     HealthManager healthManager;
 
     [SerializeField] Transform Target;
@@ -65,29 +66,28 @@ public class HuskController : MonoBehaviour
         else targetDirection = 1;
 
         velocity.x = Mathf.MoveTowards(velocity.x, moveSpeed * targetDirection, acceleration * Time.fixedDeltaTime);
-       
-        
+
+
         if (velocity.x > 0) _renderer.flipX = true;
         else _renderer.flipX = false;
-        
+
         velocity.y = 0;
     }
 
     void Airborne()
     {
-        velocity.x *= 0.1f * Time.fixedDeltaTime;
+        velocity.x *= 0.99999999f;
         velocity.y -= gravity * Time.fixedDeltaTime;
     }
 
     void Kill()
     {
-        TimeManager.StartHitStop(HitStop);
         Destroy(gameObject);
     }
 
     void OnTakeDamage()
     {
-        TimeManager.StartHitStop(HitStop);
+    
     }
 
     void StateCheck()

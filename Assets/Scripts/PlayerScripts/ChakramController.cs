@@ -12,17 +12,27 @@ public class ChakramController : MonoBehaviour
     [SerializeField] float slowdownCooldown;
     [SerializeField] float slowdownAmount = 5;
     [SerializeField] float setGravity = 1;
+    [SerializeField] float HitStop = 0.14f;
+    [SerializeField] int bloodEmitted = 8;
 
     [Header("References")]
     [SerializeField] CollisionEvent PlayerCheck;
     [SerializeField] Rigidbody2D _rb;
     [SerializeField] Transform FollowTarget;
-    [SerializeField] SpriteRenderer renderer;
+    [SerializeField] new SpriteRenderer renderer;
+    [SerializeField] DamageChecker dc;
+    [SerializeField] PlayerController p;
+    [SerializeField] ParticleSystem hitParticles;
 
     public bool IsConnectedToTarget = true;
     bool _isCatchable = true;
     bool _startSlowdown;
     Coroutine _slowdownCoroutine;
+
+    void Start()
+    {
+        dc.OnHit.AddListener(OnHit);
+    }
 
     public void Throw(Vector2 throwDirection)
     {
@@ -72,6 +82,17 @@ public class ChakramController : MonoBehaviour
         renderer.gameObject.SetActive(false);
     }
 
+    void OnHit()
+    {
+        p.Juice++;
+        TimeManager.StartHitStop(HitStop);
+
+        hitParticles.transform.position = transform.position;
+        //hitParticles.Play();
+        hitParticles.Emit(bloodEmitted);
+
+    }
+
     void FixedUpdate()
     {
         //touched player
@@ -95,5 +116,7 @@ public class ChakramController : MonoBehaviour
         {
             FollowPlayer();
         }
+
+
     }
 }

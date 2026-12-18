@@ -48,14 +48,19 @@ public class PlayerController : MonoBehaviour
 
     [Header("Chakram")]
     [SerializeField] float ChakramThrowSpeed;
-    [SerializeField] float MaxJuice;
 
     [Header("Aim")]
     [SerializeField] float AimSlowdownTargetTime = 0.1f;
     [SerializeField] float AimSlowdownAmount = 0.5f;
     [SerializeField] float AimSpeedupAmount = 0.3f;
+    [SerializeField] float JuiceCostPerSecond = 2f;
 
-    [Header("stun")]
+    [Header("Juice")]
+    [SerializeField] float JuicePerKill = 7;
+    [SerializeField] public float maxJuice = 100;
+    [SerializeField] float MaxJuice;
+
+    [Header("Stun")]
     [SerializeField] Vector2 stunVelocity;
     [SerializeField] float stunTime;
     [SerializeField] float HitStop = 0.2f;
@@ -74,6 +79,7 @@ public class PlayerController : MonoBehaviour
     [SerializeField] GameObject arrow;
 
     [Header("Debug stats")]
+    [SerializeField] float _juice;
     [SerializeField] Vector2 _facingDirection;
     [SerializeField] PlayerInput _input;
     float _jumpBufferTime;
@@ -88,7 +94,7 @@ public class PlayerController : MonoBehaviour
     bool _isStunned = false;
     bool _holdingAimButton = false;
 
-    public float Juice;
+
     //velocity
     public Vector2 velocity;
     public Vector2 AimingDirection;
@@ -122,6 +128,12 @@ public class PlayerController : MonoBehaviour
         set { Debug.Log("cant change the player state outside the player class"); }
     }
 
+    public float Juice
+    {
+        get { return _juice; }
+        set { _juice += JuicePerKill; }
+    }
+
     public Vector2 FacingDirection
     {
         get { return _facingDirection; }
@@ -140,8 +152,9 @@ public class PlayerController : MonoBehaviour
     public UnityEvent OnBonkinghead;
     public UnityEvent OnStun;
     public UnityEvent OnEndStun;
+    public UnityEvent OnEndSlowdown;
 
-    [Header("Continious Events")] 
+    [Header("Continious Events")]
     public UnityEvent ContiniousWalk;
     public UnityEvent ContiniousIdle;
     public UnityEvent ContiniousLookUp;
@@ -149,6 +162,8 @@ public class PlayerController : MonoBehaviour
     public UnityEvent ContinousRising;
     public UnityEvent ContiniousFalling;
     public UnityEvent ContiniousWallSlide;
+    public UnityEvent ContiniousAim;
+    public UnityEvent ContiniousSlowdown;
 
     public void Kill()
     {
@@ -532,6 +547,19 @@ public class PlayerController : MonoBehaviour
             Trajectory.gameObject.SetActive(true);
             TimeManager.LerpTimeScale(targetSlowdown: AimSlowdownTargetTime, lerpAmount: AimSlowdownAmount);
             arrow.gameObject.SetActive(false);
+            _juice -= JuiceCostPerSecond * Time.fixedDeltaTime;
+            ContiniousSlowdown.Invoke();
+        }
+        else
+        {
+            OnEndSlowdown.Invoke();
+        }
+        if (_holdingAimButton)
+        {
+            Trajectory.gameObject.SetActive(true);
+            arrow.gameObject.SetActive(false);
+            TimeManager.LerpTimeScale(targetSlowdown: 1, lerpAmount: AimSpeedupAmount);
+            ContiniousAim.Invoke();
         }
         else
         {

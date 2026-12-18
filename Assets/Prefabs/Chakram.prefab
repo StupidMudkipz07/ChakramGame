@@ -83,6 +83,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyChecker
   damage: 1
   TagToLookFor: Enemy
+  OnHit:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &6891404099137208490
 GameObject:
   m_ObjectHideFlags: 0
@@ -199,10 +202,14 @@ MonoBehaviour:
   slowdownCooldown: 4
   slowdownAmount: 5
   setGravity: 3
+  HitStop: 0.13
   PlayerCheck: {fileID: 7474218206024809910}
   _rb: {fileID: 2247974151013339144}
   FollowTarget: {fileID: 0}
   renderer: {fileID: 5501575311481914086}
+  dc: {fileID: 0}
+  p: {fileID: 0}
+  hitParticles: {fileID: 5218206359576786598, guid: 88a2941515155684a8dc243b7c2dd701, type: 3}
   IsConnectedToTarget: 0
 --- !u!114 &7474218206024809910
 MonoBehaviour:

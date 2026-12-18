@@ -27,9 +27,9 @@ public class VignetteController : MonoBehaviour
             Debug.LogError("The Volume profile does not contain a Vignette override.", this);
             enabled = false;
         }
-
-        player.OnStun.AddListener(() => { damageVignette.intensity.value = targetIntensity; _isLerping = false; });
-        player.OnEndStun.AddListener(() => { _isLerping = true; });
+        volume.priority = 1;
+        player.OnStun.AddListener(() => { damageVignette.intensity.value = targetIntensity; _isLerping = false; volume.priority = 2; });
+        player.OnEndStun.AddListener(() => { _isLerping = true; volume.priority = 1; });
     }
 
     void FixedUpdate()

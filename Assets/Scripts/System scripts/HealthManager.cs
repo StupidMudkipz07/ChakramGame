@@ -25,6 +25,7 @@ public class HealthManager : MonoBehaviour, IDamageable
          currentHealth -= damage;
          if (currentHealth <= 0)
          {
+            // OnTakeDamage.Invoke();
             OnDead.Invoke();
          }
          else
