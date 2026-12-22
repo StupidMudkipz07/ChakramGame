@@ -21,9 +21,7 @@ public class BrevMenyScript : MonoBehaviour
         for (int i = 0; i < collectedLetters.Count; i++)
         {
             setButtonActive(collectedLetters[i]-1);
-        }
-        
-            
+        }    
     }
 
 
