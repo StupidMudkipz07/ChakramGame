@@ -214,6 +214,7 @@ GameObject:
   - component: {fileID: 287582912868789059}
   - component: {fileID: 7458911598397465595}
   - component: {fileID: 544769848954389707}
+  - component: {fileID: 747760265915018214}
   m_Layer: 5
   m_Name: Brevmeny
   m_TagString: Untagged
@@ -330,6 +331,19 @@ MonoBehaviour:
   - {fileID: 4548383008679958771}
   - {fileID: 1134397952519218649}
   - {fileID: 4642465742437249461}
+--- !u!114 &747760265915018214
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1241111820962114809}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6ea905fb28d3faecaa940454b1771bfe, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Persistent
+  identifier: BrevMeny
 --- !u!1 &1702664853155778865
 GameObject:
   m_ObjectHideFlags: 0
